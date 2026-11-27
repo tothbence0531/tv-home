@@ -1,0 +1,61 @@
+# TV Home 4.0
+
+A cinematic, remote-friendly browser home screen inspired by the Apple TV layout. It includes a large featured-title backdrop, a trending movie and series shelf, a configurable app dock with empty add cards, and provider shortcuts to Cinejoy.
+
+## Install or update (Chrome, Edge, Brave or Chromium)
+
+1. Unzip the archive to a folder you will keep, for example `~/Apps/tv-home` or `C:\tv-home`.
+2. Open `chrome://extensions` and enable Developer mode.
+3. Click **Load unpacked** and select the `tv-home` folder inside the extracted archive.
+4. Open the extension's `index.html` page. For kiosk use, copy its `chrome-extension://.../index.html` address.
+5. To update an existing installation, extract the archive temporarily, copy the contents of its `tv-home` folder over the folder already loaded in `chrome://extensions`, then press that existing extension card’s reload icon. Keep the same folder path and browser profile so the extension ID and saved settings remain the same.
+
+## Movie and series artwork
+
+The content shelf uses the TMDb API's trending endpoint and the TMDb image CDN. To enable it:
+
+1. Create a TMDb account and request a personal API key at <https://www.themoviedb.org/settings/api>.
+2. Open TV Home Settings → Movie discovery.
+3. Paste your **API Key (v3 auth)** and choose **Save & load titles**.
+
+The key is stored in this browser profile's local storage. Do not share your exported settings backup if it contains your API key. Movie and series details open on TMDb; this extension does not play media.
+
+Attribution: This product uses the TMDb API but is not endorsed or certified by TMDb.
+
+## Home screen apps
+
+- The app library preserves the YouTube, Twitch, OniAnime, Cinejoy, FMHY and Spotify shortcuts.
+- Pin up to six apps to the main shelf. Unused slots remain as large plus cards.
+- You can change app names, URLs, descriptions, icon domains or provide a custom HTTPS image URL for a logo.
+- The extension uses image favicons rather than hand-drawn inline SVGs. If a favicon is missing, a clean initials placeholder is shown.
+
+Spotify opens the Spotify Web Player. The native Spotify TV app is a separate application and cannot run inside a browser extension.
+
+## Cinejoy provider shelf
+
+The provider shelf lists the providers surfaced on Cinejoy's directory and links to `https://www.cinejoy.pk/provider/{id}`. Provider image marks are loaded as normal image favicons, with initials used as a fallback. These are outbound links only; the extension does not embed provider pages or media players.
+
+Cinejoy lists the provider names, but its provider detail pages did not expose numeric IDs in the readable directory data. The IDs in this starter list are inferred from TMDb watch-provider identifiers, not verified Cinejoy route IDs; some destinations may need adjustment if Cinejoy uses a different mapping.
+
+## Remote controls
+
+- Arrow keys move focus to the nearest item.
+- Enter activates the focused card or button.
+- Escape / Back closes Settings or the on-screen keyboard.
+- `/` opens Settings.
+- `1` to `9` opens a pinned app.
+- The overview can be opened from any normal website with Alt+Shift+H, the Home key, a held Back/Esc key, or the top-left hot corner.
+
+## Settings and backups
+
+Settings save automatically. Export creates a `.tvhome` backup containing apps, pinned cards, provider selection, weather location and the TMDb key. Keep that file private if it contains your API key. Existing v1 backups can still be imported.
+
+## Start in kiosk mode
+
+For Chrome on Windows:
+
+```text
+"C:\Program Files\Google\Chrome\Application\chrome.exe" --kiosk "PASTE-THE-EXTENSION-INDEX-ADDRESS"
+```
+
+Close Chrome first and use the same profile where the extension is installed. Add the shortcut to `shell:startup` to launch it at sign-in.

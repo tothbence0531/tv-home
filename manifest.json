@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "TV Home",
+  "version": "4.0.0",
+  "description": "A cinematic, remote-friendly TV home screen with live movie discovery, app shelves and streaming provider shortcuts.",
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open TV Home"
+  },
+  "commands": {
+    "overview": {
+      "suggested_key": {
+        "default": "Alt+Shift+H"
+      },
+      "description": "Open the overview"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["return-home.js"],
+      "all_frames": true,
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": ["storage"],
+  "host_permissions": ["<all_urls>"],
+  "web_accessible_resources": [
+    {
+      "resources": ["overview.html"],
+      "matches": ["http://*/*", "https://*/*"]
+    }
+  ]
+}

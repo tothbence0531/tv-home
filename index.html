@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#08090d" />
+    <title>TV Home</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a class="wordmark" href="#home" aria-label="TV Home"
+        ><span class="wordmark-symbol">tv</span><span class="wordmark-caption">home</span></a
+      >
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <button class="nav-item is-active focusable" type="button" data-target="home">Home</button>
+        <button class="nav-item focusable" type="button" data-target="discover">Discover</button>
+        <button class="nav-item focusable" type="button" data-target="providers-section">
+          Providers
+        </button>
+      </nav>
+      <form id="search-form" class="search-pill glass" autocomplete="off">
+        <span class="search-glyph" aria-hidden="true">⌕</span>
+        <input
+          id="q"
+          class="focusable"
+          type="text"
+          placeholder="Search the web"
+          aria-label="Search the web"
+        />
+        <kbd>/</kbd>
+      </form>
+      <div class="top-meta">
+        <div class="time-block"><time id="clock">--:--</time><span id="date"></span></div>
+        <div id="weather" class="weather-pill glass" title="Current weather">
+          <span id="w-icon">…</span>
+          <div><strong id="w-temp">Weather</strong><small id="w-desc"></small></div>
+        </div>
+        <button
+          id="open-settings"
+          class="settings-trigger glass focusable"
+          type="button"
+          aria-label="Open settings"
+          title="Settings"
+        >
+          <span aria-hidden="true">⚙</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="home" class="home-view">
+      <section id="hero" class="hero" aria-label="Featured title">
+        <div id="hero-backdrop" class="hero-backdrop" aria-hidden="true"></div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot"></span><span id="hero-kicker">YOUR NEXT MOVIE NIGHT</span>
+          </div>
+          <div class="hero-meta">
+            <span id="hero-type">FEATURED</span><span class="meta-separator">·</span
+            ><span id="hero-year">CURATED FOR YOU</span><span class="meta-separator">·</span
+            ><span id="hero-rating">DISCOVER SOMETHING GOOD</span>
+          </div>
+          <h1 id="hero-title">Make room for movie night.</h1>
+          <p id="hero-overview">
+            A more cinematic place to start your evening. Connect TMDb in Settings to bring in
+            trending films and series, complete with artwork and details.
+          </p>
+          <div class="hero-actions">
+            <button id="hero-primary" class="action-primary focusable" type="button">
+              <span class="play-glyph" aria-hidden="true">▶</span
+              ><span id="hero-primary-label">Set up movie discovery</span>
+            </button>
+            <button id="hero-secondary" class="action-secondary glass focusable" type="button">
+              <span aria-hidden="true">＋</span><span id="hero-secondary-label">Explore</span>
+            </button>
+          </div>
+        </div>
+        <div class="hero-bottomline">
+          <span id="hero-attribution">ARTWORK & DISCOVERY BY TMDb</span>
+          <div id="hero-dots" class="hero-dots" aria-hidden="true"></div>
+        </div>
+        <button
+          id="hero-refresh"
+          class="hero-refresh glass focusable"
+          type="button"
+          title="Refresh recommendations"
+          aria-label="Refresh recommendations"
+        >
+          ↻
+        </button>
+      </section>
+
+      <section id="discover" class="shelf-section content-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">A LITTLE INSPIRATION</p>
+            <h2>Trending now</h2>
+          </div>
+          <span id="movie-status" class="section-note">Connect TMDb to load fresh artwork</span>
+        </div>
+        <div id="movie-cards" class="movie-row" aria-live="polite">
+          <div class="movie-empty">
+            <span class="empty-spark">✦</span>
+            <div>
+              <strong>Your next favourite is out there.</strong
+              ><small>Add a TMDb API key in Settings to load trending movies and series.</small>
+            </div>
+            <button class="text-action focusable" type="button" data-open-settings="content">
+              Set up <span>↗</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="apps-section" class="shelf-section apps-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">ONE CLICK AWAY</p>
+            <h2>Your apps</h2>
+          </div>
+          <button id="edit-apps" class="section-action glass focusable" type="button">
+            Customise <span>↗</span>
+          </button>
+        </div>
+        <div id="apps" class="app-row" aria-label="Pinned applications"></div>
+      </section>
+
+      <section id="providers-section" class="shelf-section providers-section">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">STREAMING DESTINATIONS</p>
+            <h2>Browse providers</h2>
+          </div>
+          <a
+            class="section-action glass"
+            href="https://www.cinejoy.pk/"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Powered by Cinejoy <span>↗</span></a
+          >
+        </div>
+        <div id="providers" class="provider-grid" aria-label="Streaming providers"></div>
+      </section>
+
+      <footer class="page-footer">
+        <span>TV HOME <i>·</i> MADE FOR THE BIG SCREEN</span>
+        <span
+          >Movie data & artwork:
+          <a href="https://www.themoviedb.org/" target="_blank" rel="noopener noreferrer">TMDb</a>.
+          This product uses the TMDb API but is not endorsed or certified by TMDb.</span
+        >
+      </footer>
+    </main>
+
+    <section
+      id="settings"
+      class="settings-overlay"
+      hidden
+      aria-modal="true"
+      role="dialog"
+      aria-labelledby="settings-title"
+    >
+      <div class="settings-backdrop" aria-hidden="true"></div>
+      <div class="settings-window glass-panel">
+        <header class="settings-header">
+          <div>
+            <p class="section-kicker">MAKE IT YOURS</p>
+            <h2 id="settings-title">Settings</h2>
+          </div>
+          <button
+            id="done"
+            class="close-settings glass focusable"
+            type="button"
+            aria-label="Close settings"
+          >
+            ✕
+          </button>
+        </header>
+        <nav class="settings-tabs" aria-label="Settings sections">
+          <button class="settings-tab is-active focusable" type="button" data-tab="home-settings">
+            Home screen
+          </button>
+          <button class="settings-tab focusable" type="button" data-tab="app-settings">Apps</button>
+          <button class="settings-tab focusable" type="button" data-tab="provider-settings">
+            Providers
+          </button>
+          <button class="settings-tab focusable" type="button" data-tab="content-settings">
+            Movie discovery
+          </button>
+          <button class="settings-tab focusable" type="button" data-tab="other-settings">
+            Weather & backup
+          </button>
+        </nav>
+
+        <div class="settings-content">
+          <section id="home-settings" class="settings-page">
+            <div class="settings-intro">
+              <span class="settings-icon">▦</span>
+              <div>
+                <h3>Your home screen</h3>
+                <p>
+                  Choose which apps get a big card on the home screen. Empty slots stay visible as
+                  add cards.
+                </p>
+              </div>
+            </div>
+            <div class="setting-card">
+              <div class="setting-card-head">
+                <div>
+                  <strong>App shelf</strong
+                  ><small>Pick up to six favourites and arrange their order.</small>
+                </div>
+                <span id="pinned-count" class="count-pill">0 / 6</span>
+              </div>
+              <div id="pinned-manager" class="pinned-manager"></div>
+            </div>
+            <div class="setting-card">
+              <div class="setting-card-head">
+                <div>
+                  <strong>Home screen layout</strong
+                  ><small
+                    >The home screen keeps the cinematic feature, trending row, app shelf and
+                    provider shelf.</small
+                  >
+                </div>
+              </div>
+              <div class="layout-preview">
+                <span class="layout-preview-hero"></span
+                ><span class="layout-preview-cards"><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+            </div>
+          </section>
+
+          <section id="app-settings" class="settings-page" hidden>
+            <div class="settings-intro">
+              <span class="settings-icon">▣</span>
+              <div>
+                <h3>App library</h3>
+                <p>
+                  Keep the sites you use. Add a custom shortcut, change its address, or provide your
+                  own logo image URL if a favicon is missing.
+                </p>
+              </div>
+            </div>
+            <div id="app-manager" class="app-manager"></div>
+            <button id="add-app" class="add-row-button focusable" type="button">
+              <span>＋</span> Add an app
+            </button>
+          </section>
+
+          <section id="provider-settings" class="settings-page" hidden>
+            <div class="settings-intro">
+              <span class="settings-icon">◉</span>
+              <div>
+                <h3>Provider shelf</h3>
+                <p>
+                  Choose which Cinejoy provider shortcuts appear on the home screen. Each card opens
+                  its provider page in a new tab.
+                </p>
+              </div>
+            </div>
+            <div id="provider-manager" class="provider-manager"></div>
+            <p class="settings-footnote">
+              Cinejoy lists these services, but its provider pages did not expose their numeric
+              route IDs in the readable directory data. The IDs here are inferred from TMDb
+              watch-provider identifiers, so some Cinejoy links may need adjustment.
+            </p>
+          </section>
+
+          <section id="content-settings" class="settings-page" hidden>
+            <div class="settings-intro">
+              <span class="settings-icon">✦</span>
+              <div>
+                <h3>Movie discovery</h3>
+                <p>
+                  Load current trending movies and series, including cinematic backdrops and poster
+                  artwork.
+                </p>
+              </div>
+            </div>
+            <div class="setting-card form-card">
+              <label for="tmdb-key">TMDb API key (v3)</label>
+              <input
+                id="tmdb-key"
+                class="field focusable"
+                type="password"
+                autocomplete="off"
+                placeholder="Paste your TMDb API key"
+              />
+              <div class="field-help">
+                Create a free personal API key in your
+                <a
+                  href="https://www.themoviedb.org/settings/api"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >TMDb account settings</a
+                >. The key is stored locally in this browser profile.
+              </div>
+              <div class="form-actions">
+                <button id="save-tmdb" class="btn-primary focusable" type="button">
+                  Save & load titles</button
+                ><button id="clear-tmdb" class="btn-secondary focusable" type="button">
+                  Remove key
+                </button>
+              </div>
+              <p id="tmdb-status" class="inline-status" role="status">No API key configured.</p>
+            </div>
+            <div class="setting-card">
+              <strong>About the artwork</strong>
+              <p class="setting-description">
+                Movie and series information and images are supplied by TMDb. Posters and backdrops
+                load from TMDb's image CDN. No media streams are played inside this extension.
+              </p>
+            </div>
+          </section>
+
+          <section id="other-settings" class="settings-page" hidden>
+            <div class="settings-intro">
+              <span class="settings-icon">◷</span>
+              <div>
+                <h3>Weather & backup</h3>
+                <p>Set the local weather location and keep a portable copy of your setup.</p>
+              </div>
+            </div>
+            <div class="setting-card form-card">
+              <label for="city">Weather location</label>
+              <div class="form-row">
+                <input id="city" class="field focusable" placeholder="City name" /><button
+                  id="find"
+                  class="btn-secondary focusable"
+                  type="button"
+                >
+                  Find
+                </button>
+              </div>
+              <p id="current-city" class="field-help">Current location: Szeged</p>
+              <div id="results" class="city-results"></div>
+            </div>
+            <div class="setting-card form-card">
+              <strong>Settings backup</strong>
+              <p class="setting-description">
+                Export your apps, pinned cards and preferences, or restore them from an earlier
+                backup.
+              </p>
+              <div class="form-actions">
+                <button id="export" class="btn-secondary focusable" type="button">
+                  Export settings</button
+                ><button id="import" class="btn-secondary focusable" type="button">
+                  Import settings</button
+                ><button id="reset" class="btn-danger focusable" type="button">Reset all</button
+                ><input type="file" id="file" accept=".tvhome,.json" hidden />
+              </div>
+              <p id="status" class="inline-status" role="status"></p>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <div id="osk" class="osk glass-panel" hidden aria-label="On-screen keyboard"></div>
+    <script src="defaults.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TV Home Overview</title>
+    <link rel="stylesheet" href="overview.css" />
+  </head>
+  <body>
+    <div id="blur" aria-hidden="true"></div>
+    <header class="overview-top">
+      <span class="overview-mark">tv<span> home</span></span
+      ><time id="clock"></time>
+    </header>
+    <button id="page" type="button" aria-label="Resume the page behind this menu">
+      <span>Resume</span>
+    </button>
+    <div class="dock-caption">YOUR APPS</div>
+    <nav id="dock" aria-label="Apps"></nav>
+    <script src="defaults.js"></script>
+    <script src="overview.js"></script>
+  </body>
+</html>
