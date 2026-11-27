@@ -42,6 +42,7 @@ Attribution: This product uses the TMDb API but is not endorsed or certified by 
 - Press Down from the pinned shelf to open all apps and providers; press Up from its first row to return.
 - You can change app names, URLs, descriptions, icon domains or provide a custom HTTPS image URL for a logo.
 - Drawer tiles use the same wide dimensions as pinned tiles and show uploaded artwork without text labels. Upload PNG, JPEG or WebP tile artwork in Settings → Apps; images are resized and saved with settings. Bundled artwork paths under `src/assets/apps/` remain supported.
+- Settings → Home screen lets you hide trending titles and upload or clear a dashboard background image. Uploaded backgrounds are resized and stored with your settings backup.
 - The extension uses image favicons rather than hand-drawn inline SVGs. If a favicon is missing, a clean initials placeholder is shown.
 
 Spotify opens the Spotify Web Player. The native Spotify TV app is a separate application and cannot run inside a browser extension.

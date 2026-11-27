@@ -229,6 +229,31 @@
                 </p>
               </div>
             </div>
+            <div class="setting-card form-card">
+              <strong>Home screen appearance</strong>
+              <p class="setting-description">
+                Choose whether to show trending titles and set a wallpaper for the dashboard.
+              </p>
+              <label class="setting-toggle" for="show-trending">
+                <input id="show-trending" type="checkbox" class="focusable" />
+                <span>Show trending movies and series</span>
+              </label>
+              <div class="form-actions flex flex-wrap gap-2 max-[720px]:gap-[6px]">
+                <button id="choose-background" class="btn-secondary focusable" type="button">
+                  Choose background image
+                </button>
+                <button id="clear-background" class="btn-secondary focusable" type="button">
+                  Clear background
+                </button>
+                <input
+                  type="file"
+                  id="background-file"
+                  accept="image/png,image/jpeg,image/webp"
+                  hidden
+                />
+              </div>
+              <p id="appearance-status" class="inline-status" role="status"></p>
+            </div>
             <div class="setting-card">
               <div class="setting-card-head flex items-center justify-between gap-[18px]">
                 <div>

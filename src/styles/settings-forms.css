@@ -19,6 +19,24 @@
 .form-card > .field {
   margin-bottom: 9px;
 }
+.setting-toggle {
+  display: flex !important;
+  align-items: center;
+  gap: 12px;
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.88);
+}
+.setting-toggle input {
+  width: 20px;
+  height: 20px;
+  accent-color: #a7b7ef;
+}
+.setting-toggle:focus-within {
+  outline: 2px solid rgba(200, 212, 255, 0.78);
+  outline-offset: 2px;
+}
 .field-help a {
   color: rgba(216, 226, 255, 0.9);
   text-decoration: underline;

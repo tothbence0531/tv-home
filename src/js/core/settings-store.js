@@ -67,6 +67,13 @@ export function safeProviderArtwork(value) {
     : '';
 }
 
+export function safeBackgroundImage(value) {
+  const image = String(value || '').trim();
+  return image.length <= 550000 && /^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/i.test(image)
+    ? image
+    : '';
+}
+
 function appSlug(value, index) {
   const slug = String(value || '')
     .toLowerCase()
@@ -141,6 +148,8 @@ export function cleanSettings(data) {
       ...new Set(providerSource.map(Number).filter((id) => knownProviders.has(id))),
     ],
     providerArtwork,
+    showTrending: data.showTrending !== false,
+    backgroundImage: safeBackgroundImage(data.backgroundImage),
     apps,
   };
 }

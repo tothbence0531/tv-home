@@ -17,6 +17,10 @@ export function initializeSettings({
   loadWeather,
 }) {
   const osk = $('#osk');
+  document.documentElement.style.setProperty(
+    '--dashboard-wallpaper',
+    settings.backgroundImage ? `url("${settings.backgroundImage}")` : 'none',
+  );
   function setStatus(message) {
     $('#status').textContent = message;
   }
@@ -28,6 +32,11 @@ export function initializeSettings({
       ? 'TMDb key loaded from your local .env configuration.'
       : 'No TMDb_API_KEY found. Configure .env and rebuild local config.';
     managers.renderSettingsManagers();
+    $('#show-trending').checked = settings.showTrending;
+    document.documentElement.style.setProperty(
+      '--dashboard-wallpaper',
+      settings.backgroundImage ? `url("${settings.backgroundImage}")` : 'none',
+    );
   }
   const data = initializeSettingsData({
     setStatus,
@@ -60,9 +69,51 @@ export function initializeSettings({
     osk.hidden = true;
     renderAppShelf();
     renderProviderShelf();
+    loadMovies();
     $('#open-settings').focus({ preventScroll: true });
   }
   $('#open-settings').addEventListener('click', () => openSettings());
+  $('#show-trending').addEventListener('change', (event) => {
+    settings.showTrending = event.target.checked;
+    saveSettings();
+    loadMovies();
+  });
+  $('#choose-background').addEventListener('click', () => $('#background-file').click());
+  $('#background-file').addEventListener('change', async (event) => {
+    const file = event.target.files?.[0];
+    event.target.value = '';
+    if (!file) return;
+    try {
+      if (file.size > 20 * 1024 * 1024) throw new Error('Choose an image smaller than 20 MB.');
+      if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type))
+        throw new Error('Choose a PNG, JPEG, or WebP image.');
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, 1920 / Math.max(bitmap.width, bitmap.height));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      bitmap.close();
+      let image = '';
+      for (const quality of [0.78, 0.64, 0.5, 0.38]) {
+        image = canvas.toDataURL('image/webp', quality);
+        if (image.length <= 550000) break;
+      }
+      if (image.length > 550000) throw new Error('That image is too large to save.');
+      settings.backgroundImage = image;
+      document.documentElement.style.setProperty('--dashboard-wallpaper', `url("${image}")`);
+      saveSettings();
+      $('#appearance-status').textContent = 'Background image saved.';
+    } catch (error) {
+      $('#appearance-status').textContent = error.message || 'Could not load that image.';
+    }
+  });
+  $('#clear-background').addEventListener('click', () => {
+    settings.backgroundImage = '';
+    document.documentElement.style.setProperty('--dashboard-wallpaper', 'none');
+    saveSettings();
+    $('#appearance-status').textContent = 'Background image cleared.';
+  });
   $('#edit-apps').addEventListener('click', () => openSettings('home-settings'));
   $('#done').addEventListener('click', closeSettings);
   $$('.settings-tab').forEach((tab) =>

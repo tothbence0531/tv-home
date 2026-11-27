@@ -128,11 +128,36 @@ export function initializeMovies(openSettings) {
     });
   }
   function openFeaturedDetails() {
+    if (!settings.showTrending) {
+      $('#menu-apps').focus({ preventScroll: true });
+      return;
+    }
     const href = $('#hero-primary').dataset.href;
     if (href && /^https:\/\/www\.themoviedb\.org\//.test(href)) location.href = href;
     else openSettings('content-settings');
   }
   async function loadMovies(force = false) {
+    $('#discover').hidden = !settings.showTrending;
+    if (!settings.showTrending) {
+      movieRequest++;
+      movies = [];
+      $('#movie-status').textContent = 'Trending is turned off in Settings.';
+      $('#hero-kicker').textContent = 'YOUR NEXT MOVIE NIGHT';
+      $('#hero-type').textContent = 'YOUR HOME';
+      $('#hero-year').textContent = 'READY WHEN YOU ARE';
+      $('#hero-rating').textContent = '';
+      $('#hero-title').textContent = 'Make yourself at home.';
+      $('#hero-overview').textContent = 'Your apps and services are ready whenever you are.';
+      $('#hero-primary-label').textContent = 'Browse apps';
+      $('#hero-secondary-label').textContent = 'Open settings';
+      $('#hero-primary').dataset.href = '';
+      $('#hero-primary').classList.add('is-setup');
+      $('#hero-backdrop').style.backgroundImage = '';
+      $('#hero-backdrop').classList.remove('is-ready');
+      $('#hero-attribution').textContent = '';
+      renderHeroDots();
+      return;
+    }
     if (!settings.tmdbKey) {
       movies = [];
       $('#movie-status').textContent = 'TMDb key not configured';
@@ -216,7 +241,9 @@ export function initializeMovies(openSettings) {
   loadMovies();
   $('#hero-primary').addEventListener('click', openFeaturedDetails);
   $('#hero-secondary').addEventListener('click', () =>
-    $('#discover').scrollIntoView({ behavior: 'smooth', block: 'start' }),
+    settings.showTrending
+      ? $('#discover').scrollIntoView({ behavior: 'smooth', block: 'start' })
+      : openSettings('home-settings'),
   );
   $('#hero-refresh').addEventListener('click', () => loadMovies(true));
   movieRotation = setInterval(() => {
