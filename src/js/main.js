@@ -5,6 +5,10 @@ import { initializeSearch } from './features/search.js';
 import { initializeSettings } from './features/settings.js';
 import { initializeNavigation } from './features/navigation.js';
 
+window.setTimeout(() => {
+  document.body.classList.remove('is-booting');
+}, 1100);
+
 let settingsUI;
 const shelves = initializeShelves((tab) => settingsUI.openSettings(tab));
 const weather = initializeWeather();
