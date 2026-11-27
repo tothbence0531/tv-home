@@ -1,0 +1,188 @@
+.pinned-item {
+  min-height: 59px;
+  padding: 8px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.065);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+}
+.pinned-item .app-logo {
+  width: 39px;
+  height: 39px;
+  border-radius: 11px;
+}
+.pinned-item .app-logo img {
+  width: 65%;
+  height: 65%;
+}
+.pinned-item-copy strong {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pinned-item-copy small {
+  color: var(--muted);
+  font-size: 9px;
+}
+.mini-button {
+  width: 30px;
+  height: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 9px;
+  color: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 255, 255, 0.055);
+  font-size: 14px;
+  transition:
+    background 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+.mini-button:hover,
+.mini-button:focus-visible {
+  outline: none;
+  background: rgba(255, 255, 255, 0.17);
+  transform: translateY(-1px);
+}
+.manager-empty {
+  color: var(--muted);
+  font-size: 11px;
+}
+.layout-preview {
+  min-height: 110px;
+  padding: 10px;
+  border-radius: 12px;
+  background: rgba(4, 5, 9, 0.34);
+}
+.layout-preview-hero {
+  display: block;
+  border-radius: 8px;
+  background: linear-gradient(100deg, rgba(93, 109, 158, 0.28), rgba(255, 255, 255, 0.04));
+}
+.layout-preview-cards i {
+  flex: 1;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.1);
+}
+.app-editor {
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.035);
+}
+.app-editor-head {
+  margin-bottom: 12px;
+}
+.app-editor-head .app-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+.app-editor-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 640;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pin-control {
+  color: var(--muted);
+  font-size: 9px;
+  white-space: nowrap;
+}
+.pin-control input,
+.provider-setting-row input {
+  width: 15px;
+  height: 15px;
+  accent-color: #b6c4ee;
+  cursor: pointer;
+}
+.remove-button {
+  color: #ff9a9a;
+}
+.field {
+  min-width: 0;
+  width: 100%;
+  height: 39px;
+  padding: 0 11px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  outline: 0;
+  color: white;
+  background: rgba(0, 0, 0, 0.16);
+  font-size: 10px;
+  font-weight: 480;
+  transition:
+    border-color 0.2s var(--ease),
+    background 0.2s var(--ease),
+    box-shadow 0.2s var(--ease);
+}
+.field::placeholder {
+  color: rgba(235, 239, 248, 0.32);
+}
+.field:focus {
+  border-color: rgba(204, 216, 255, 0.55);
+  background: rgba(255, 255, 255, 0.075);
+  box-shadow: 0 0 0 3px rgba(155, 174, 230, 0.08);
+}
+.add-row-button {
+  width: 100%;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.21);
+  border-radius: 12px;
+  color: rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.035);
+  font-size: 11px;
+  font-weight: 600;
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+.add-row-button span {
+  font-size: 18px;
+  font-weight: 300;
+}
+.add-row-button:hover,
+.add-row-button:focus-visible {
+  outline: none;
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+.provider-setting-row {
+  min-width: 0;
+  min-height: 58px;
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 255, 255, 0.075);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.025);
+  cursor: pointer;
+  transition:
+    background 0.2s var(--ease),
+    border-color 0.2s var(--ease);
+}
+.provider-setting-row:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+.provider-setting-row .provider-logo {
+  width: 35px;
+  height: 35px;
+  border-radius: 10px;
+}
+.provider-setting-copy strong {
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.provider-setting-copy small {
+  color: var(--muted);
+  font-size: 8px;
+}

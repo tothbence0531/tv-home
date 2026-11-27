@@ -32,6 +32,11 @@
 
 ## Code organization and maintenance
 
+- Keep extension pages and the manifest at the repository root so the unpacked extension URL stays stable. Put JavaScript under `src/js/` grouped into `core/`, `components/`, `data/`, `features/`, `pages/`, and `content/`; put authored styles under `src/styles/`.
+- Keep UI components as small reusable DOM factories in `src/js/components/`. Feature modules own their event wiring and behavior, and receive cross-feature actions through initializer callbacks.
+- Use Tailwind utilities for layout, spacing, sizing, and common states in HTML and component factories. Keep authored component CSS for the TV theme, artwork effects, animation, and complex focus treatments.
+- `src/styles/tailwind.input.css` and source markup are the Tailwind sources. Build `src/styles/utilities.css` with `npm run build:css`; never edit the generated stylesheet directly. Commit the generated CSS so the unpacked extension works without a runtime build step.
+- Use `npm run watch:css` while changing utility classes. Keep Tailwind as a development dependency; do not load a CSS framework at runtime.
 - Keep files focused by responsibility. Extract repeated UI and logic into reusable components/helpers instead of growing a single application file.
 - Treat **300 lines per source file as a review threshold**, not an automatic failure. Before growing a file beyond it, consider splitting it; if it remains cohesive, keep it together and explain the reason in the change.
 - Keep HTML for structure, CSS for presentation, and JavaScript for behavior. Avoid inline scripts and styles unless there is a concrete extension-platform reason.

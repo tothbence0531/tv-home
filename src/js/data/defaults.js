@@ -1,5 +1,5 @@
 // TV Home — built-in catalogue. Settings can override app names, URLs and logo URLs.
-const CONFIG = {
+export const CONFIG = {
   city: 'Szeged',
   latitude: 46.253,
   longitude: 20.1414,
@@ -61,7 +61,7 @@ const CONFIG = {
 
 // Provider IDs are TMDb watch-provider identifiers, used in Cinejoy's /provider/{id} links.
 // IDs can change when services split or rebrand; the destination remains an ordinary web link.
-const PROVIDERS = [
+export const PROVIDERS = [
   { id: 8, name: 'Netflix', domain: 'netflix.com', color: '#e50914' },
   { id: 9, name: 'Amazon Prime Video', domain: 'primevideo.com', color: '#1597d5' },
   { id: 337, name: 'Disney Plus', domain: 'disneyplus.com', color: '#153c8a' },
@@ -80,76 +80,3 @@ const PROVIDERS = [
   { id: 73, name: 'Tubi TV', domain: 'tubitv.com', color: '#6b24d6' },
   { id: 300, name: 'Pluto TV', domain: 'pluto.tv', color: '#5b43cf' },
 ];
-
-const ICONS = {
-  initials: '',
-  video: '',
-  music: '',
-  globe: '',
-};
-
-function logoFallbackText(item) {
-  const name = String(item?.name || 'App').trim();
-  const words = name.split(/\s+/).filter(Boolean);
-  return (
-    words.length > 1
-      ? words
-          .slice(0, 2)
-          .map((w) => w[0])
-          .join('')
-      : name.slice(0, 2)
-  ).toUpperCase();
-}
-
-function makeLogo(item, className = 'app-logo') {
-  const logo = document.createElement('span');
-  logo.className = className;
-  logo.setAttribute('aria-hidden', 'true');
-  if (item?.color) logo.style.setProperty('--logo-color', item.color);
-  const img = document.createElement('img');
-  img.alt = '';
-  img.loading = 'lazy';
-  img.decoding = 'async';
-  img.referrerPolicy = 'no-referrer';
-  const fallback = document.createElement('span');
-  fallback.className = 'logo-fallback';
-  fallback.textContent = logoFallbackText(item);
-  logo.append(img, fallback);
-
-  const host = String(
-    item?.iconDomain ||
-      (() => {
-        try {
-          return new URL(item?.url || '').hostname.replace(/^www\./i, '');
-        } catch {
-          return '';
-        }
-      })(),
-  ).replace(/^www\./i, '');
-  const source =
-    String(item?.logo || '').trim() ||
-    (host ? `https://www.google.com/s2/favicons?domain=${encodeURIComponent(host)}&sz=128` : '');
-  const showFallback = () => {
-    img.hidden = true;
-    fallback.hidden = false;
-    logo.classList.add('is-fallback');
-  };
-  img.addEventListener('error', showFallback, { once: true });
-  img.addEventListener(
-    'load',
-    () => {
-      if (img.naturalWidth < 8 || img.naturalHeight < 8) showFallback();
-      else fallback.hidden = true;
-    },
-    { once: true },
-  );
-  img.hidden = !source;
-  fallback.hidden = !!source;
-  if (source) img.src = source;
-  else showFallback();
-  return logo;
-}
-
-function createAppLogo(app) {
-  return makeLogo(app, 'app-logo');
-}

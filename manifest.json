@@ -4,7 +4,7 @@
   "version": "4.0.0",
   "description": "A cinematic, remote-friendly TV home screen with live movie discovery, app shelves and streaming provider shortcuts.",
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "src/js/background.js"
   },
   "action": {
     "default_title": "Open TV Home"
@@ -20,7 +20,7 @@
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*"],
-      "js": ["return-home.js"],
+      "js": ["src/js/content/return-home.js"],
       "all_frames": true,
       "run_at": "document_start"
     }
@@ -29,7 +29,17 @@
   "host_permissions": ["<all_urls>"],
   "web_accessible_resources": [
     {
-      "resources": ["overview.html"],
+      "resources": [
+        "overview.html",
+        "src/js/components/app-logo.js",
+        "src/js/core/dom.js",
+        "src/js/data/defaults.js",
+        "src/js/pages/overview.js",
+        "src/styles/overview-base.css",
+        "src/styles/overview-dock.css",
+        "src/styles/overview-stage.css",
+        "src/styles/utilities.css"
+      ],
       "matches": ["http://*/*", "https://*/*"]
     }
   ]

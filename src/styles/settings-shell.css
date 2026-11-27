@@ -1,0 +1,175 @@
+/* Settings: glass sheet with a calm, readable information hierarchy */
+.settings-overlay {
+  padding: 28px;
+  background: rgba(3, 4, 8, 0.56);
+  -webkit-backdrop-filter: blur(22px) saturate(125%);
+  backdrop-filter: blur(22px) saturate(125%);
+  animation: overlay-in 0.25s var(--ease) both;
+}
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.settings-backdrop {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 5%, rgba(110, 126, 180, 0.14), transparent 55%);
+  pointer-events: none;
+}
+.settings-window {
+  position: relative;
+  width: min(1120px, 100%);
+  max-height: min(88vh, 920px);
+  border: 1px solid rgba(255, 255, 255, 0.19);
+  border-radius: 27px;
+  background: linear-gradient(145deg, rgba(29, 32, 43, 0.94), rgba(12, 14, 20, 0.96));
+  box-shadow:
+    0 35px 110px rgba(0, 0, 0, 0.56),
+    inset 0 1px rgba(255, 255, 255, 0.09);
+  animation: settings-in 0.45s var(--ease-out) both;
+}
+@keyframes settings-in {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.985);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 27px 32px 22px;
+}
+.settings-header h2 {
+  font-size: 34px;
+  letter-spacing: -0.06em;
+}
+.close-settings {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14px;
+}
+.close-settings:hover,
+.close-settings:focus-visible {
+  outline: none;
+  background: rgba(255, 255, 255, 0.18);
+}
+.settings-tabs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 27px 16px;
+  overflow-x: auto;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  scrollbar-width: none;
+}
+.settings-tab {
+  flex: none;
+  padding: 9px 13px;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(239, 242, 250, 0.58);
+  font-size: 11px;
+  font-weight: 590;
+  transition:
+    color 0.22s var(--ease),
+    background 0.22s var(--ease);
+}
+.settings-tab:hover,
+.settings-tab:focus-visible {
+  outline: none;
+  color: white;
+  background: rgba(255, 255, 255, 0.09);
+}
+.settings-tab.is-active {
+  color: white;
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px rgba(255, 255, 255, 0.07);
+}
+.settings-content {
+  padding: 27px 32px 34px;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+.settings-page {
+  animation: settings-page-in 0.35s var(--ease-out) both;
+}
+@keyframes settings-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.settings-intro {
+  margin-bottom: 23px;
+}
+.settings-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 15px;
+  color: rgba(223, 230, 255, 0.9);
+  background: rgba(150, 166, 211, 0.1);
+  font-size: 21px;
+}
+.settings-intro h3 {
+  font-size: 17px;
+  font-weight: 640;
+  letter-spacing: -0.035em;
+}
+.settings-intro p {
+  margin-top: 4px;
+  max-width: 660px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.5;
+}
+.setting-card {
+  margin-bottom: 13px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.035);
+}
+.setting-card-head {
+  margin-bottom: 14px;
+}
+.setting-card-head strong,
+.setting-card > strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 650;
+}
+.setting-card-head small {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.count-pill {
+  padding: 5px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 99px;
+  color: rgba(245, 247, 252, 0.75);
+  background: rgba(255, 255, 255, 0.065);
+  font-size: 9px;
+  font-variant-numeric: tabular-nums;
+}

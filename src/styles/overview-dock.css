@@ -1,0 +1,148 @@
+#dock {
+  align-items: center;
+  justify-content: flex-start;
+  max-width: min(76vw, 1450px);
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 24px;
+  background: rgba(25, 28, 40, 0.72);
+  box-shadow:
+    0 18px 58px rgba(0, 0, 0, 0.3),
+    inset 0 1px rgba(255, 255, 255, 0.07);
+  -webkit-backdrop-filter: blur(34px) saturate(145%);
+  backdrop-filter: blur(34px) saturate(145%);
+  animation: dock-in 0.5s var(--ease) 0.08s both;
+  scrollbar-width: none;
+}
+#dock::-webkit-scrollbar {
+  display: none;
+}
+.overview-app {
+  flex: none;
+  width: clamp(91px, 9.3vh, 126px);
+  height: clamp(90px, 9.2vh, 124px);
+  padding: 8px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  color: rgba(246, 247, 251, 0.9);
+  background: rgba(255, 255, 255, 0.035);
+  animation: app-in 0.42s var(--ease) both;
+  animation-delay: calc(120ms + var(--index, 0) * 38ms);
+  transition:
+    transform 0.3s var(--ease),
+    background 0.3s var(--ease),
+    border-color 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
+}
+.overview-app .app-logo {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--logo-color, #68789f) 40%, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 8px 19px rgba(0, 0, 0, 0.2);
+}
+.overview-app .app-logo img {
+  width: 68%;
+  height: 68%;
+  object-fit: contain;
+}
+.overview-app .logo-fallback {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  color: white;
+  font-size: 15px;
+  font-weight: 750;
+}
+.overview-app .app-logo.is-fallback {
+  background: color-mix(in srgb, var(--logo-color, #68789f) 75%, #10131c);
+}
+.overview-app-name {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  color: inherit;
+  font-size: 10px;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.overview-app:focus-visible {
+  transform: translateY(-7px) scale(1.07);
+  border-color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 14px 36px rgba(0, 0, 0, 0.32),
+    0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+@keyframes page-in {
+  from {
+    opacity: 0.6;
+    transform: scale(1.035);
+    border-radius: 0;
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes dock-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes app-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (max-width: 800px) {
+  #page {
+    width: 88vw;
+    height: 53vh;
+  }
+  #dock,
+  .overview-top,
+  .dock-caption {
+    max-width: 92vw;
+    width: 92vw;
+  }
+  #dock {
+    justify-content: flex-start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

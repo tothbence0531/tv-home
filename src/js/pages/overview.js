@@ -1,12 +1,16 @@
+import { CONFIG } from '../data/defaults.js';
+import { createAppLogo } from '../components/app-logo.js';
+
 const $ = (selector) => document.querySelector(selector);
 const send = (message) => chrome.runtime.sendMessage(message);
 const page = $('#page'),
   dock = $('#dock');
 
-function add(name, app, onClick, index = 0, isHome = false) {
+function add(name, app, onClick, index = 0) {
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'overview-app focusable';
+  button.className =
+    'overview-app focusable flex shrink-0 flex-col items-center justify-center gap-[9px]';
   button.style.setProperty('--index', index);
   button.append(createAppLogo(app || { name, color: '#7785aa' }));
   const label = document.createElement('span');
@@ -18,13 +22,7 @@ function add(name, app, onClick, index = 0, isHome = false) {
   return button;
 }
 
-const home = add(
-  'Home',
-  { name: 'TV Home', color: '#7485ba' },
-  () => send({ type: 'home' }),
-  0,
-  true,
-);
+const home = add('Home', { name: 'TV Home', color: '#7485ba' }, () => send({ type: 'home' }), 0);
 chrome.storage.local.get('apps').then(({ apps }) => {
   (apps || CONFIG.apps)
     .filter((app) => app.url)

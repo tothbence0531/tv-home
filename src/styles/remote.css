@@ -1,0 +1,58 @@
+/* On-screen keyboard for remotes without a physical keyboard */
+.osk {
+  position: fixed;
+  z-index: 70;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 13px;
+  border-radius: 20px;
+  background: rgba(22, 24, 33, 0.96);
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.55);
+  animation: keyboard-in 0.25s var(--ease-out) both;
+}
+@keyframes keyboard-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+.osk-row {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+.osk-key {
+  min-width: 41px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 9px;
+  color: white;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+  transition:
+    transform 0.18s var(--ease),
+    background 0.18s var(--ease),
+    color 0.18s var(--ease);
+}
+.osk-key:hover,
+.osk-key:focus-visible {
+  outline: none;
+  transform: scale(1.07);
+  color: #101117;
+  background: white;
+}
+
+/* Focus behaviour: remote-friendly, clear, but not a neon crime scene */
+.focusable:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.78);
+  outline-offset: 3px;
+}

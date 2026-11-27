@@ -10,6 +10,17 @@ A cinematic, remote-friendly browser home screen inspired by the Apple TV layout
 4. Open the extension's `index.html` page. For kiosk use, copy its `chrome-extension://.../index.html` address.
 5. To update an existing installation, extract the archive temporarily, copy the contents of its `tv-home` folder over the folder already loaded in `chrome://extensions`, then press that existing extension card’s reload icon. Keep the same folder path and browser profile so the extension ID and saved settings remain the same.
 
+## Development
+
+The extension uses plain JavaScript modules and Tailwind CSS utilities. The compiled utility stylesheet is committed, so loading the extension does not require Node.js. After changing utility classes, install the development dependency and rebuild the stylesheet:
+
+```sh
+npm install
+npm run build:css
+```
+
+Use `npm run watch:css` while working on the UI. Keep the `src/styles/utilities.css` output in sync with `src/styles/tailwind.input.css`, HTML, and JavaScript before committing.
+
 ## Movie and series artwork
 
 The content shelf uses the TMDb API's trending endpoint and the TMDb image CDN. To enable it:

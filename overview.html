@@ -4,11 +4,16 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>TV Home Overview</title>
-    <link rel="stylesheet" href="overview.css" />
+    <link rel="stylesheet" href="src/styles/overview-base.css" />
+    <link rel="stylesheet" href="src/styles/overview-stage.css" />
+    <link rel="stylesheet" href="src/styles/overview-dock.css" />
+    <link rel="stylesheet" href="src/styles/utilities.css" />
   </head>
-  <body>
+  <body
+    class="flex min-h-screen flex-col items-center justify-between overflow-hidden text-[#f5f6fa] antialiased"
+  >
     <div id="blur" aria-hidden="true"></div>
-    <header class="overview-top">
+    <header class="overview-top flex w-[min(76vw,1450px)] items-center justify-between">
       <span class="overview-mark">tv<span> home</span></span
       ><time id="clock"></time>
     </header>
@@ -16,8 +21,11 @@
       <span>Resume</span>
     </button>
     <div class="dock-caption">YOUR APPS</div>
-    <nav id="dock" aria-label="Apps"></nav>
-    <script src="defaults.js"></script>
-    <script src="overview.js"></script>
+    <nav
+      id="dock"
+      class="flex items-center gap-[clamp(9px,1vw,15px)] overflow-x-auto"
+      aria-label="Apps"
+    ></nav>
+    <script type="module" src="src/js/pages/overview.js"></script>
   </body>
 </html>

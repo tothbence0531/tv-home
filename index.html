@@ -5,24 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#08090d" />
     <title>TV Home</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="src/styles/base.css" />
+    <link rel="stylesheet" href="src/styles/header.css" />
+    <link rel="stylesheet" href="src/styles/hero.css" />
+    <link rel="stylesheet" href="src/styles/discovery.css" />
+    <link rel="stylesheet" href="src/styles/apps.css" />
+    <link rel="stylesheet" href="src/styles/providers.css" />
+    <link rel="stylesheet" href="src/styles/settings-shell.css" />
+    <link rel="stylesheet" href="src/styles/settings-managers.css" />
+    <link rel="stylesheet" href="src/styles/settings-forms.css" />
+    <link rel="stylesheet" href="src/styles/remote.css" />
+    <link rel="stylesheet" href="src/styles/responsive.css" />
+    <link rel="stylesheet" href="src/styles/utilities.css" />
   </head>
-  <body>
+  <body class="min-h-screen overflow-x-hidden text-[#f5f6fa] antialiased">
     <div class="ambient ambient-one" aria-hidden="true"></div>
     <div class="ambient ambient-two" aria-hidden="true"></div>
 
-    <header class="topbar">
-      <a class="wordmark" href="#home" aria-label="TV Home"
+    <header class="topbar sticky top-0 z-20 grid w-full items-center">
+      <a class="wordmark flex items-baseline gap-2" href="#home" aria-label="TV Home"
         ><span class="wordmark-symbol">tv</span><span class="wordmark-caption">home</span></a
       >
-      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+      <nav
+        id="main-nav"
+        class="main-nav flex items-center gap-[7px] max-[720px]:gap-0"
+        aria-label="Main navigation"
+      >
         <button class="nav-item is-active focusable" type="button" data-target="home">Home</button>
         <button class="nav-item focusable" type="button" data-target="discover">Discover</button>
         <button class="nav-item focusable" type="button" data-target="providers-section">
           Providers
         </button>
       </nav>
-      <form id="search-form" class="search-pill glass" autocomplete="off">
+      <form
+        id="search-form"
+        class="search-pill glass flex items-center gap-[9px]"
+        autocomplete="off"
+      >
         <span class="search-glyph" aria-hidden="true">⌕</span>
         <input
           id="q"
@@ -33,9 +52,13 @@
         />
         <kbd>/</kbd>
       </form>
-      <div class="top-meta">
+      <div class="top-meta flex items-center gap-[13px] max-[720px]:gap-2">
         <div class="time-block"><time id="clock">--:--</time><span id="date"></span></div>
-        <div id="weather" class="weather-pill glass" title="Current weather">
+        <div
+          id="weather"
+          class="weather-pill glass flex items-center gap-2.5"
+          title="Current weather"
+        >
           <span id="w-icon">…</span>
           <div><strong id="w-temp">Weather</strong><small id="w-desc"></small></div>
         </div>
@@ -51,8 +74,8 @@
       </div>
     </header>
 
-    <main id="home" class="home-view">
-      <section id="hero" class="hero" aria-label="Featured title">
+    <main id="home" class="home-view mx-auto">
+      <section id="hero" class="hero relative isolate overflow-hidden" aria-label="Featured title">
         <div id="hero-backdrop" class="hero-backdrop" aria-hidden="true"></div>
         <div class="hero-vignette" aria-hidden="true"></div>
         <div class="hero-grain" aria-hidden="true"></div>
@@ -70,7 +93,7 @@
             A more cinematic place to start your evening. Connect TMDb in Settings to bring in
             trending films and series, complete with artwork and details.
           </p>
-          <div class="hero-actions">
+          <div class="hero-actions flex items-center gap-[11px]">
             <button id="hero-primary" class="action-primary focusable" type="button">
               <span class="play-glyph" aria-hidden="true">▶</span
               ><span id="hero-primary-label">Set up movie discovery</span>
@@ -96,14 +119,14 @@
       </section>
 
       <section id="discover" class="shelf-section content-section">
-        <div class="section-heading">
+        <div class="section-heading flex justify-between gap-5">
           <div>
             <p class="section-kicker">A LITTLE INSPIRATION</p>
             <h2>Trending now</h2>
           </div>
           <span id="movie-status" class="section-note">Connect TMDb to load fresh artwork</span>
         </div>
-        <div id="movie-cards" class="movie-row" aria-live="polite">
+        <div id="movie-cards" class="movie-row flex gap-[15px] overflow-x-auto" aria-live="polite">
           <div class="movie-empty">
             <span class="empty-spark">✦</span>
             <div>
@@ -118,33 +141,41 @@
       </section>
 
       <section id="apps-section" class="shelf-section apps-section">
-        <div class="section-heading">
+        <div class="section-heading flex justify-between gap-5">
           <div>
             <p class="section-kicker">ONE CLICK AWAY</p>
             <h2>Your apps</h2>
           </div>
-          <button id="edit-apps" class="section-action glass focusable" type="button">
+          <button
+            id="edit-apps"
+            class="section-action glass focusable inline-flex items-center gap-3"
+            type="button"
+          >
             Customise <span>↗</span>
           </button>
         </div>
-        <div id="apps" class="app-row" aria-label="Pinned applications"></div>
+        <div
+          id="apps"
+          class="app-row flex gap-[clamp(10px,1.1vw,17px)] overflow-x-auto"
+          aria-label="Pinned applications"
+        ></div>
       </section>
 
       <section id="providers-section" class="shelf-section providers-section">
-        <div class="section-heading">
+        <div class="section-heading flex justify-between gap-5">
           <div>
             <p class="section-kicker">STREAMING DESTINATIONS</p>
             <h2>Browse providers</h2>
           </div>
           <a
-            class="section-action glass"
+            class="section-action glass inline-flex items-center gap-3"
             href="https://www.cinejoy.pk/"
             target="_blank"
             rel="noopener noreferrer"
             >Powered by Cinejoy <span>↗</span></a
           >
         </div>
-        <div id="providers" class="provider-grid" aria-label="Streaming providers"></div>
+        <div id="providers" class="provider-grid grid" aria-label="Streaming providers"></div>
       </section>
 
       <footer class="page-footer">
@@ -159,14 +190,14 @@
 
     <section
       id="settings"
-      class="settings-overlay"
+      class="settings-overlay fixed inset-0 z-50 flex items-center justify-center"
       hidden
       aria-modal="true"
       role="dialog"
       aria-labelledby="settings-title"
     >
       <div class="settings-backdrop" aria-hidden="true"></div>
-      <div class="settings-window glass-panel">
+      <div class="settings-window glass-panel flex flex-col overflow-hidden">
         <header class="settings-header">
           <div>
             <p class="section-kicker">MAKE IT YOURS</p>
@@ -181,7 +212,10 @@
             ✕
           </button>
         </header>
-        <nav class="settings-tabs" aria-label="Settings sections">
+        <nav
+          class="settings-tabs flex shrink-0 gap-2 overflow-x-auto"
+          aria-label="Settings sections"
+        >
           <button class="settings-tab is-active focusable" type="button" data-tab="home-settings">
             Home screen
           </button>
@@ -197,9 +231,9 @@
           </button>
         </nav>
 
-        <div class="settings-content">
+        <div class="settings-content min-h-0 flex-1 overflow-y-auto">
           <section id="home-settings" class="settings-page">
-            <div class="settings-intro">
+            <div class="settings-intro flex items-center gap-[15px] max-[720px]:items-start">
               <span class="settings-icon">▦</span>
               <div>
                 <h3>Your home screen</h3>
@@ -210,17 +244,17 @@
               </div>
             </div>
             <div class="setting-card">
-              <div class="setting-card-head">
+              <div class="setting-card-head flex items-center justify-between gap-[18px]">
                 <div>
                   <strong>App shelf</strong
                   ><small>Pick up to six favourites and arrange their order.</small>
                 </div>
                 <span id="pinned-count" class="count-pill">0 / 6</span>
               </div>
-              <div id="pinned-manager" class="pinned-manager"></div>
+              <div id="pinned-manager" class="pinned-manager flex flex-col gap-[7px]"></div>
             </div>
             <div class="setting-card">
-              <div class="setting-card-head">
+              <div class="setting-card-head flex items-center justify-between gap-[18px]">
                 <div>
                   <strong>Home screen layout</strong
                   ><small
@@ -229,15 +263,17 @@
                   >
                 </div>
               </div>
-              <div class="layout-preview">
+              <div class="layout-preview grid grid-rows-[1fr_30px] gap-2">
                 <span class="layout-preview-hero"></span
-                ><span class="layout-preview-cards"><i></i><i></i><i></i><i></i><i></i></span>
+                ><span class="layout-preview-cards flex gap-[7px]"
+                  ><i></i><i></i><i></i><i></i><i></i
+                ></span>
               </div>
             </div>
           </section>
 
           <section id="app-settings" class="settings-page" hidden>
-            <div class="settings-intro">
+            <div class="settings-intro flex items-center gap-[15px] max-[720px]:items-start">
               <span class="settings-icon">▣</span>
               <div>
                 <h3>App library</h3>
@@ -247,14 +283,18 @@
                 </p>
               </div>
             </div>
-            <div id="app-manager" class="app-manager"></div>
-            <button id="add-app" class="add-row-button focusable" type="button">
+            <div id="app-manager" class="app-manager flex flex-col gap-[11px]"></div>
+            <button
+              id="add-app"
+              class="add-row-button focusable flex items-center justify-center gap-[9px]"
+              type="button"
+            >
               <span>＋</span> Add an app
             </button>
           </section>
 
           <section id="provider-settings" class="settings-page" hidden>
-            <div class="settings-intro">
+            <div class="settings-intro flex items-center gap-[15px] max-[720px]:items-start">
               <span class="settings-icon">◉</span>
               <div>
                 <h3>Provider shelf</h3>
@@ -264,7 +304,10 @@
                 </p>
               </div>
             </div>
-            <div id="provider-manager" class="provider-manager"></div>
+            <div
+              id="provider-manager"
+              class="provider-manager grid grid-cols-2 gap-[7px] max-[720px]:grid-cols-1"
+            ></div>
             <p class="settings-footnote">
               Cinejoy lists these services, but its provider pages did not expose their numeric
               route IDs in the readable directory data. The IDs here are inferred from TMDb
@@ -273,7 +316,7 @@
           </section>
 
           <section id="content-settings" class="settings-page" hidden>
-            <div class="settings-intro">
+            <div class="settings-intro flex items-center gap-[15px] max-[720px]:items-start">
               <span class="settings-icon">✦</span>
               <div>
                 <h3>Movie discovery</h3>
@@ -301,7 +344,7 @@
                   >TMDb account settings</a
                 >. The key is stored locally in this browser profile.
               </div>
-              <div class="form-actions">
+              <div class="form-actions flex flex-wrap gap-2 max-[720px]:gap-[6px]">
                 <button id="save-tmdb" class="btn-primary focusable" type="button">
                   Save & load titles</button
                 ><button id="clear-tmdb" class="btn-secondary focusable" type="button">
@@ -320,7 +363,7 @@
           </section>
 
           <section id="other-settings" class="settings-page" hidden>
-            <div class="settings-intro">
+            <div class="settings-intro flex items-center gap-[15px] max-[720px]:items-start">
               <span class="settings-icon">◷</span>
               <div>
                 <h3>Weather & backup</h3>
@@ -329,7 +372,7 @@
             </div>
             <div class="setting-card form-card">
               <label for="city">Weather location</label>
-              <div class="form-row">
+              <div class="form-row flex items-center gap-[9px]">
                 <input id="city" class="field focusable" placeholder="City name" /><button
                   id="find"
                   class="btn-secondary focusable"
@@ -339,7 +382,7 @@
                 </button>
               </div>
               <p id="current-city" class="field-help">Current location: Szeged</p>
-              <div id="results" class="city-results"></div>
+              <div id="results" class="city-results flex flex-wrap gap-[6px]"></div>
             </div>
             <div class="setting-card form-card">
               <strong>Settings backup</strong>
@@ -347,7 +390,7 @@
                 Export your apps, pinned cards and preferences, or restore them from an earlier
                 backup.
               </p>
-              <div class="form-actions">
+              <div class="form-actions flex flex-wrap gap-2 max-[720px]:gap-[6px]">
                 <button id="export" class="btn-secondary focusable" type="button">
                   Export settings</button
                 ><button id="import" class="btn-secondary focusable" type="button">
@@ -362,8 +405,7 @@
       </div>
     </section>
 
-    <div id="osk" class="osk glass-panel" hidden aria-label="On-screen keyboard"></div>
-    <script src="defaults.js"></script>
-    <script src="app.js"></script>
+    <div id="osk" class="osk glass-panel fixed z-[60]" hidden aria-label="On-screen keyboard"></div>
+    <script type="module" src="src/js/main.js"></script>
   </body>
 </html>

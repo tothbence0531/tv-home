@@ -1,0 +1,166 @@
+import { CONFIG, PROVIDERS } from '../data/defaults.js';
+
+export const STORAGE_KEY = 'tv-settings';
+export const SHELF_CAPACITY = 6;
+
+const storage = {
+  get(key) {
+    try {
+      return localStorage.getItem(key);
+    } catch {
+      return null;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch {}
+  },
+};
+
+export function fixUrl(value) {
+  let text = String(value || '').trim();
+  if (!text) return '';
+  if (!/^https?:\/\//i.test(text)) text = `https://${text}`;
+  try {
+    const url = new URL(text);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+export function safeImageUrl(value) {
+  const text = String(value || '').trim();
+  if (!text) return '';
+  try {
+    const url = new URL(text);
+    return url.protocol === 'https:' ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function appSlug(value, index) {
+  const slug = String(value || '')
+    .toLowerCase()
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+  return slug || `app-${index + 1}`;
+}
+
+export function cleanSettings(data) {
+  if (!data || !Array.isArray(data.apps)) return null;
+  const latitude = Number(data.latitude);
+  const longitude = Number(data.longitude);
+  if (
+    !Number.isFinite(latitude) ||
+    !Number.isFinite(longitude) ||
+    Math.abs(latitude) > 90 ||
+    Math.abs(longitude) > 180
+  )
+    return null;
+
+  const apps = data.apps.slice(0, 40).map((app, index) => {
+    const name = String(app?.name || '').slice(0, 48);
+    const url = fixUrl(app?.url);
+    let fallbackId = '';
+    try {
+      fallbackId = new URL(url).hostname;
+    } catch {}
+    return {
+      id: String(app?.id || appSlug(name || fallbackId, index)).slice(0, 64),
+      name,
+      note: String(app?.note || '').slice(0, 80),
+      url,
+      iconDomain: String(app?.iconDomain || '')
+        .replace(/^https?:\/\//i, '')
+        .split('/')[0]
+        .slice(0, 120),
+      logo: safeImageUrl(app?.logo),
+      color: /^#[0-9a-f]{6}$/i.test(app?.color) ? app.color : '#727b92',
+    };
+  });
+  const ids = new Set(apps.map((app) => app.id));
+  const defaultPins = CONFIG.pinnedIds.filter((id) => ids.has(id)).slice(0, SHELF_CAPACITY);
+  const pinnedSource = Array.isArray(data.pinnedIds) ? data.pinnedIds : defaultPins;
+  const pinnedIds = [...new Set(pinnedSource.map(String).filter((id) => ids.has(id)))].slice(
+    0,
+    SHELF_CAPACITY,
+  );
+  const knownProviders = new Set(PROVIDERS.map((provider) => provider.id));
+  const providerSource = Array.isArray(data.enabledProviderIds)
+    ? data.enabledProviderIds
+    : CONFIG.enabledProviderIds;
+
+  return {
+    city: String(data.city || CONFIG.city).slice(0, 60),
+    latitude,
+    longitude,
+    tmdbKey: String(data.tmdbKey || '')
+      .trim()
+      .slice(0, 180),
+    tmdbRegion:
+      String(data.tmdbRegion || 'HU')
+        .toUpperCase()
+        .replace(/[^A-Z]/g, '')
+        .slice(0, 2) || 'HU',
+    pinnedIds,
+    enabledProviderIds: [
+      ...new Set(providerSource.map(Number).filter((id) => knownProviders.has(id))),
+    ],
+    apps,
+  };
+}
+
+export function loadSettings() {
+  try {
+    return cleanSettings(JSON.parse(storage.get(STORAGE_KEY)));
+  } catch {
+    return null;
+  }
+}
+
+export let settings = loadSettings() || cleanSettings(CONFIG);
+
+if (
+  !settings.apps.some((app) => {
+    try {
+      return /(^|\.)spotify\.com$/i.test(new URL(app.url).hostname.replace(/^www\./i, ''));
+    } catch {
+      return false;
+    }
+  })
+) {
+  const spotify = CONFIG.apps.find((app) => app.id === 'spotify');
+  if (spotify && settings.apps.length < 40) {
+    settings.apps.push({ ...spotify });
+    if (settings.pinnedIds.length < SHELF_CAPACITY) settings.pinnedIds.push(spotify.id);
+  }
+}
+
+export function setSettings(next) {
+  settings = next;
+}
+
+export function saveSettings() {
+  storage.set(STORAGE_KEY, JSON.stringify(settings));
+  globalThis.chrome?.storage?.local?.set({ apps: settings.apps });
+}
+
+saveSettings();
+
+export function getCachedValue(key) {
+  return storage.get(key);
+}
+
+export function setCachedValue(key, value) {
+  storage.set(key, value);
+}
+
+export function currentPinnedApps() {
+  const byId = new Map(settings.apps.map((app) => [app.id, app]));
+  return settings.pinnedIds.map((id) => byId.get(id)).filter((app) => app?.url);
+}
