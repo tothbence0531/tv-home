@@ -4,30 +4,45 @@
   gap: 12px;
 }
 .provider-card {
+  transform-origin: center center;
   min-width: 0;
-  min-height: 104px;
+  min-height: 116px;
   flex-direction: column;
   justify-content: space-between;
   padding: 13px;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.085);
-  border-radius: 17px;
+  border-radius: 20px;
   background: rgba(255, 255, 255, 0.035);
   transition:
     transform 0.3s var(--ease),
     background 0.3s var(--ease),
     border-color 0.3s var(--ease),
     box-shadow 0.3s var(--ease);
-  animation: card-in 0.5s var(--ease-out) both;
+  animation: card-in 0.5s var(--ease-out) backwards;
   animation-delay: calc(var(--card-index, 0) * 25ms);
 }
 .provider-card:hover,
 .provider-card:focus-visible {
   outline: none;
-  transform: translateY(-5px) scale(1.035);
+  transform: scale(1.06);
   background: color-mix(in srgb, var(--provider-color, #777) 12%, rgba(255, 255, 255, 0.08));
-  border-color: rgba(255, 255, 255, 0.31);
   box-shadow: 0 13px 32px rgba(0, 0, 0, 0.24);
+}
+.provider-card:focus-visible {
+  box-shadow: none;
+}
+.provider-card.has-artwork {
+  background: var(--provider-artwork) center / cover no-repeat;
+}
+.provider-card.has-artwork > .provider-logo,
+.provider-card.has-artwork > .provider-label {
+  display: none;
+}
+.provider-card.has-artwork:hover,
+.provider-card.has-artwork:focus-visible {
+  background: var(--provider-artwork) center / cover no-repeat;
+  transform: scale(1.06);
 }
 .provider-logo {
   display: grid;

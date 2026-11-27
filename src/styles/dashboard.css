@@ -1,0 +1,580 @@
+:root {
+  --bg: #101114;
+  --bg-soft: #17181c;
+  --glass: rgba(255, 255, 255, 0.075);
+  --content-width: 1740px;
+  --app-tile-width: clamp(78px, 13.8vw, 265px);
+}
+
+html {
+  height: 100%;
+  overflow: hidden;
+  scroll-snap-type: none;
+}
+
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #101114;
+}
+
+.ambient {
+  opacity: 0.07;
+}
+
+.dashboard-topbar {
+  position: fixed;
+  z-index: 30;
+  top: clamp(20px, 3.5vh, 42px);
+  right: clamp(24px, 4.3vw, 82px);
+}
+
+.profile-capsule {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 5px 5px 5px 15px;
+  border-radius: 999px;
+  text-align: right;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.13),
+    0 12px 35px rgba(0, 0, 0, 0.2);
+  transition:
+    transform 0.28s var(--ease),
+    background 0.28s var(--ease);
+}
+
+.profile-capsule:hover,
+.profile-capsule:focus-visible {
+  outline: none;
+  transform: scale(1.045);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.profile-capsule img {
+  display: block;
+  width: clamp(30px, 2.2vw, 40px);
+  height: clamp(30px, 2.2vw, 40px);
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  object-fit: cover;
+}
+
+.time-block #clock {
+  font-size: clamp(17px, 1.35vw, 23px);
+  font-weight: 620;
+}
+
+.time-block #date {
+  font-size: clamp(9px, 0.68vw, 11px);
+}
+
+.dashboard-track {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.dashboard-screen {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  transition:
+    transform 620ms cubic-bezier(0.2, 0.78, 0.18, 1),
+    visibility 620ms;
+}
+.recommendations-screen {
+  transform: translateY(0);
+  visibility: visible;
+}
+.menu-screen {
+  transform: translateY(100%);
+  visibility: hidden;
+}
+.dashboard-track.is-menu-open .recommendations-screen {
+  transform: translateY(-100%);
+  visibility: hidden;
+}
+.dashboard-track.is-menu-open .menu-screen {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.recommendations-screen {
+  padding: clamp(110px, 15vh, 170px) clamp(24px, 3.5vw, 68px) 255px;
+  background:
+    radial-gradient(ellipse at 37% 48%, rgba(73, 76, 86, 0.12), transparent 54%),
+    linear-gradient(145deg, #131417 0%, #0e0f11 78%);
+  animation: home-boot 1100ms cubic-bezier(0.22, 0.68, 0.24, 1) both;
+}
+
+.recommendations-screen #hero {
+  display: none !important;
+}
+
+.recommendations-screen .shelf-section {
+  margin: 0;
+  animation: none;
+}
+
+.recommendations-screen .section-heading {
+  margin-bottom: clamp(22px, 3vh, 34px);
+}
+
+.recommendations-screen .section-kicker {
+  margin-bottom: 10px;
+  color: rgba(226, 228, 235, 0.47);
+  font-size: clamp(10px, 0.72vw, 13px);
+  letter-spacing: 0.19em;
+}
+
+.recommendations-screen h2 {
+  font-size: clamp(32px, 3vw, 52px);
+  font-weight: 590;
+  letter-spacing: -0.055em;
+  color: rgba(235, 237, 243, 0.72);
+}
+
+.recommendations-screen .section-note {
+  font-size: clamp(12px, 0.85vw, 15px);
+}
+
+.movie-row {
+  gap: clamp(18px, 1.5vw, 28px);
+  padding: 13px 9px 25px;
+  margin: -8px -9px -4px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+}
+
+.movie-card {
+  flex-basis: calc((100% - clamp(18px, 1.5vw, 28px)) / 2);
+  aspect-ratio: 16 / 8.6;
+  border-radius: clamp(20px, 1.5vw, 29px);
+  background-color: #303137;
+}
+
+.movie-card:focus-visible {
+  transform: translateY(-4px) scale(1.025);
+}
+.app-card {
+  background-image:
+    linear-gradient(180deg, transparent 20%, rgba(7, 8, 12, 0.9)), var(--app-artwork, none);
+  background-position: center;
+  background-size: cover;
+}
+.app-card.has-artwork {
+  background-image: var(--app-artwork);
+}
+.app-card:focus-visible {
+  outline: none;
+}
+.drawer-provider-card .provider-label {
+  align-items: center;
+}
+.drawer-provider-card .provider-hint {
+  display: none;
+}
+
+.movie-card-title {
+  font-size: clamp(22px, 1.7vw, 31px);
+}
+
+.movie-card-meta {
+  font-size: clamp(13px, 0.92vw, 17px);
+}
+
+.movie-empty {
+  flex: 0 0 min(760px, 70vw);
+  min-height: clamp(220px, 27vh, 300px);
+  border-color: rgba(255, 255, 255, 0.1);
+  border-radius: 26px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+}
+
+.movie-empty-copy strong {
+  font-size: clamp(17px, 1.15vw, 22px);
+}
+
+.movie-empty-copy small {
+  font-size: clamp(12px, 0.8vw, 15px);
+}
+
+#apps-section {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: clamp(32px, 5.3vh, 60px);
+  width: min(92vw, 1780px);
+  max-width: calc(100% - 48px);
+  margin: 0;
+  padding: 20px 25px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 60px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.045));
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.13),
+    0 20px 60px rgba(0, 0, 0, 0.32);
+  -webkit-backdrop-filter: blur(34px) saturate(145%);
+  backdrop-filter: blur(34px) saturate(145%);
+  transform: translateX(-50%);
+}
+
+#apps.app-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  max-width: 100%;
+  gap: clamp(14px, 1.35vw, 24px);
+  padding: 16px 12px;
+  overflow-x: auto;
+}
+
+#apps .app-card {
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 1.72;
+  padding: 12px;
+  border-radius: 26px;
+  background-color: rgba(255, 255, 255, 0.07);
+}
+
+#apps .app-logo,
+#apps .add-card-plus {
+  width: clamp(48px, 4.2vw, 76px);
+  height: clamp(48px, 4.2vw, 76px);
+  border-radius: 19px;
+}
+
+#apps .app-card-labels {
+  display: flex;
+  text-align: center;
+}
+
+#apps .app-logo,
+#apps .add-card-plus {
+  width: clamp(44px, 3.5vw, 64px);
+  height: clamp(44px, 3.5vw, 64px);
+}
+
+#apps .app-card {
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+#apps .app-card-title {
+  font-size: clamp(11px, 0.86vw, 16px);
+}
+
+#apps .app-card-note {
+  font-size: clamp(9px, 0.62vw, 12px);
+}
+
+#apps .app-card:focus-visible {
+  transform: scale(1.06);
+}
+
+.drawer-peek {
+  position: absolute;
+  left: 50%;
+  bottom: calc(8px - clamp(44px, 8vw, 157px));
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(14px, 1.35vw, 24px);
+  width: min(92vw, 1780px);
+  max-width: calc(100% - 48px);
+  height: clamp(44px, 8vw, 157px);
+  padding: 0 21px;
+  transform: translateX(-50%);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  animation: icons-peek 900ms cubic-bezier(0.22, 0.68, 0.24, 1) 600ms both;
+}
+.drawer-peek-card {
+  min-width: 0;
+  height: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 24px;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.025)),
+    var(
+      --peek-artwork,
+      linear-gradient(145deg, color-mix(in srgb, var(--card-color, #737d94) 40%, #17191f), #101114)
+    );
+  background-position: center;
+  background-size: cover;
+  box-shadow:
+    inset 0 1px rgba(255, 255, 255, 0.18),
+    0 12px 32px rgba(0, 0, 0, 0.3);
+}
+.drawer-peek:hover,
+.drawer-peek:focus-visible {
+  outline: none;
+  filter: brightness(1.2);
+  transform: translate(-50%, -34px);
+  transition:
+    transform 0.38s cubic-bezier(0.2, 0.78, 0.18, 1),
+    filter 0.25s ease;
+}
+@keyframes home-boot {
+  from {
+    opacity: 0;
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+@keyframes icons-peek {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.menu-screen {
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: clamp(76px, 9vh, 104px) clamp(24px, 4vw, 76px) 70px;
+  background: radial-gradient(ellipse at 72% 4%, rgba(83, 87, 101, 0.13), transparent 37%), #111215;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+}
+
+.menu-content {
+  max-width: 1740px;
+  margin: 0 auto;
+}
+
+.menu-heading {
+  margin-bottom: clamp(30px, 4vh, 48px);
+}
+
+.menu-heading h1 {
+  font-size: clamp(38px, 4vw, 66px);
+  line-height: 1.03;
+  font-weight: 590;
+  letter-spacing: -0.06em;
+}
+
+.menu-app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, var(--app-tile-width));
+  align-content: start;
+  gap: clamp(10px, 1vw, 19px);
+  width: 100%;
+  max-height: calc(100dvh - 190px);
+  overflow: auto;
+  padding: 8px 8px 30px;
+  scroll-behavior: smooth;
+}
+
+#menu-apps .menu-app-card {
+  width: auto;
+  min-height: 0;
+  aspect-ratio: 1.72;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  padding: 12px;
+  border-radius: 25px;
+  background-color: #1b1c20;
+  background-image:
+    linear-gradient(180deg, transparent 20%, rgba(7, 8, 12, 0.9)),
+    var(
+      --app-artwork,
+      linear-gradient(145deg, color-mix(in srgb, var(--card-color) 16%, #28292e), #1b1c20)
+    );
+  background-position: center;
+  background-size: cover;
+}
+#menu-apps .menu-app-card.has-artwork {
+  background-image: var(--app-artwork);
+}
+#apps .app-card.has-artwork,
+#menu-apps .menu-app-card.has-artwork {
+  background-image: var(--app-artwork);
+  background-position: center;
+  background-size: cover;
+}
+#apps .app-card.has-artwork:hover,
+#apps .app-card.has-artwork:focus-visible {
+  transform: scale(1.06);
+}
+
+#menu-apps .menu-app-card .app-logo {
+  width: clamp(48px, 4.2vw, 76px);
+  height: clamp(48px, 4.2vw, 76px);
+  border-radius: 20px;
+}
+.menu-app-grid > .provider-card {
+  min-height: 0;
+  aspect-ratio: 1.72;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.menu-app-grid > .provider-card .provider-logo {
+  width: clamp(48px, 4.2vw, 76px);
+  height: clamp(48px, 4.2vw, 76px);
+}
+
+#menu-apps .menu-app-card .app-card-labels {
+  display: none;
+}
+
+#menu-apps .app-card-title {
+  font-size: clamp(14px, 1vw, 18px);
+}
+
+#menu-apps .app-card-note {
+  margin-top: 4px;
+  font-size: clamp(11px, 0.75vw, 13px);
+}
+
+.menu-empty {
+  color: var(--muted);
+}
+
+.menu-screen .providers-section {
+  margin: 0;
+  animation: none;
+}
+
+.menu-screen .providers-section .section-heading {
+  margin-bottom: 20px;
+}
+
+.menu-screen .providers-section h2 {
+  font-size: clamp(22px, 1.65vw, 30px);
+  font-weight: 580;
+}
+
+.menu-screen .provider-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(12px, 1.25vw, 23px);
+}
+
+.menu-screen .provider-card {
+  min-height: 120px;
+  padding: 19px;
+  border-radius: 24px;
+}
+
+#menu-apps > .provider-card {
+  min-height: 0;
+  aspect-ratio: 1.72;
+  padding: 12px;
+}
+
+.menu-screen .provider-name {
+  font-size: clamp(13px, 0.95vw, 17px);
+}
+
+.menu-screen .page-footer {
+  display: none;
+}
+
+@media (max-width: 1050px) {
+  .recommendations-screen {
+    padding: 130px 5vw 210px;
+  }
+}
+
+@media (max-width: 650px) {
+  .dashboard-topbar {
+    top: 15px;
+    right: 16px;
+  }
+  .profile-capsule {
+    gap: 9px;
+    padding: 5px 6px 5px 12px;
+  }
+  .recommendations-screen {
+    padding: 120px 20px 175px;
+  }
+  .recommendations-screen .section-heading {
+    display: block;
+  }
+  .recommendations-screen .section-note {
+    display: block;
+    margin-top: 10px;
+    text-align: left;
+  }
+  .movie-card {
+    flex-basis: 82vw;
+  }
+  .movie-empty {
+    flex-basis: 84vw;
+    min-height: 205px;
+  }
+  #apps-section {
+    bottom: 25px;
+    max-width: calc(100% - 24px);
+    padding: 12px;
+    border-radius: 28px;
+  }
+  #apps.app-row {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 12px 8px;
+  }
+  #apps .app-card {
+    flex: 0 0 var(--app-tile-width);
+    width: var(--app-tile-width);
+  }
+  :root {
+    --app-tile-width: 78px;
+  }
+  #apps .app-card {
+    padding: 8px;
+    border-radius: 18px;
+    aspect-ratio: 1.72;
+  }
+  #apps .app-logo,
+  #apps .add-card-plus {
+    border-radius: 13px;
+  }
+  .drawer-peek {
+    grid-template-columns: repeat(6, var(--app-tile-width));
+    justify-content: start;
+    gap: 8px;
+    max-width: calc(100% - 24px);
+    height: 46px;
+    bottom: -38px;
+    overflow: hidden;
+    padding: 0 8px;
+  }
+  .drawer-peek-card {
+    border-radius: 15px;
+  }
+  .menu-screen {
+    padding: 110px 18px 45px;
+  }
+  #menu-apps .menu-app-card {
+    aspect-ratio: 1.72;
+  }
+  .menu-screen .provider-card {
+    min-height: 96px;
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-screen {
+    transition: none;
+  }
+  .recommendations-screen,
+  .drawer-peek {
+    animation: none;
+  }
+}

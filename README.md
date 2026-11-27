@@ -1,6 +1,6 @@
 # TV Home 4.0
 
-A cinematic, remote-friendly browser home screen inspired by the Apple TV layout. It includes a large featured-title backdrop, a trending movie and series shelf, a configurable app dock with empty add cards, and provider shortcuts to Cinejoy.
+A remote-friendly browser home screen inspired by Apple TV. The first screen has a trending movie and series shelf with a pinned app dock; press Down from the dock to open the full-screen, scrollable drawer of configured apps and enabled provider shortcuts.
 
 ## Install or update (Chrome, Edge, Brave or Chromium)
 
@@ -39,20 +39,23 @@ Attribution: This product uses the TMDb API but is not endorsed or certified by 
 
 - The app library preserves the YouTube, Twitch, OniAnime, Cinejoy, FMHY and Spotify shortcuts.
 - Pin up to six apps to the main shelf. Unused slots remain as large plus cards.
+- Press Down from the pinned shelf to open all apps and providers; press Up from its first row to return.
 - You can change app names, URLs, descriptions, icon domains or provide a custom HTTPS image URL for a logo.
+- Drawer tiles use the same wide dimensions as pinned tiles and show uploaded artwork without text labels. Upload PNG, JPEG or WebP tile artwork in Settings → Apps; images are resized and saved with settings. Bundled artwork paths under `src/assets/apps/` remain supported.
 - The extension uses image favicons rather than hand-drawn inline SVGs. If a favicon is missing, a clean initials placeholder is shown.
 
 Spotify opens the Spotify Web Player. The native Spotify TV app is a separate application and cannot run inside a browser extension.
 
 ## Cinejoy provider shelf
 
-The provider shelf lists the providers surfaced on Cinejoy's directory and links to `https://www.cinejoy.pk/provider/{id}`. Provider image marks are loaded as normal image favicons, with initials used as a fallback. These are outbound links only; the extension does not embed provider pages or media players.
+The provider shelf lists the providers surfaced on Cinejoy's directory and links to `https://www.cinejoy.pk/provider/{id}`. Provider image marks are loaded as normal image favicons, with initials used as a fallback. Add uploaded tile artwork in Settings → Providers; artwork replaces the provider mark and text. These are outbound links only; the extension does not embed provider pages or media players.
 
 Cinejoy lists the provider names, but its provider detail pages did not expose numeric IDs in the readable directory data. The IDs in this starter list are inferred from TMDb watch-provider identifiers, not verified Cinejoy route IDs; some destinations may need adjustment if Cinejoy uses a different mapping.
 
 ## Remote controls
 
 - Arrow keys move focus to the nearest item.
+- Down from the pinned shelf opens the full-screen app and provider drawer; Up from its first row returns to the recommendations screen. Up from recommendations moves to Settings.
 - Enter activates the focused card or button.
 - Escape / Back closes Settings or the on-screen keyboard.
 - `/` opens Settings.

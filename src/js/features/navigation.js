@@ -20,6 +20,28 @@ export function initializeNavigation({
 }) {
   const osk = $('#osk');
   const settingsOverlay = $('#settings');
+  const track = $('#home');
+  const firstScreen = $('#recommendations-screen');
+  const secondScreen = $('#menu-screen');
+  let lastHomeFocus = null;
+  const firstPinned = () => $('#apps .focusable');
+  function showMenu() {
+    track.classList.add('is-menu-open');
+    requestAnimationFrame(() =>
+      ($('#menu-apps .focusable') || $('#open-settings'))?.focus({
+        preventScroll: true,
+      }),
+    );
+  }
+  function showRecommendations() {
+    track.classList.remove('is-menu-open');
+    requestAnimationFrame(() =>
+      (lastHomeFocus?.isConnected
+        ? lastHomeFocus
+        : firstPinned())?.focus({ preventScroll: true }),
+    );
+  }
+  document.querySelector('[data-open-menu]')?.addEventListener('click', showMenu);
   /* TV-remote navigation: choose the nearest focusable item in the requested direction. */
   function activeScope() {
     if (!osk.hidden) return osk;
@@ -28,8 +50,12 @@ export function initializeNavigation({
   }
   function moveFocus(direction) {
     const scope = activeScope();
-    const items = $$(`${scope === document ? '' : ''}.focusable`, scope).filter(
-      (node) => !node.hidden && node.getClientRects().length,
+    const page = track.classList.contains('is-menu-open') ? secondScreen : firstScreen;
+    const items = $$('.focusable', scope).filter(
+      (node) =>
+        !node.hidden &&
+        node.getClientRects().length &&
+        (scope !== document || page.contains(node) || node === $('#open-settings')),
     );
     const current = document.activeElement;
     if (!items.length) return;
@@ -60,8 +86,11 @@ export function initializeNavigation({
           tabs[Math.max(0, Math.min(tabs.length - 1, index + (direction === 'down' ? 1 : -1)))];
       }
     }
-    best?.focus({ preventScroll: true });
+    if (!best) return false;
+    best.focus({ preventScroll: true });
     best?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (firstScreen.contains(best)) lastHomeFocus = best;
+    return true;
   }
   document.addEventListener('keydown', (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
@@ -74,7 +103,40 @@ export function initializeNavigation({
       if (typing && osk.hidden && (direction === 'left' || direction === 'right') && active.value)
         return;
       event.preventDefault();
-      moveFocus(direction);
+      if (
+        scopeScreenContains(firstScreen, active) &&
+        direction === 'down' &&
+        $('#apps-section').contains(active)
+      ) {
+        lastHomeFocus = active;
+        showMenu();
+      } else if (
+        scopeScreenContains(firstScreen, active) &&
+        direction === 'up' &&
+        $('#apps-section').contains(active)
+      ) {
+        moveFocus(direction);
+      } else if (
+        scopeScreenContains(firstScreen, active) &&
+        direction === 'up' &&
+        $('#discover').contains(active)
+      ) {
+        $('#open-settings').focus({ preventScroll: true });
+      } else if (
+        scopeScreenContains(firstScreen, active) &&
+        direction === 'down' &&
+        active === $('#open-settings')
+      ) {
+        firstScreen.querySelector('#movie-cards .focusable')?.focus({ preventScroll: true });
+      } else if (scopeScreenContains(secondScreen, active) && direction === 'up') {
+        const cards = [...$('#menu-apps').querySelectorAll('.focusable')];
+        const firstRowTop = cards[0]?.getBoundingClientRect().top;
+        if (firstRowTop !== undefined && active.getBoundingClientRect().top <= firstRowTop + 2)
+          showRecommendations();
+        else moveFocus(direction);
+      } else {
+        moveFocus(direction);
+      }
       return;
     }
     if (event.key === 'Enter' && typing) {
@@ -116,6 +178,9 @@ export function initializeNavigation({
       currentPinnedApps()[Number(event.key) - 1]?.url &&
         (location.href = currentPinnedApps()[Number(event.key) - 1].url);
   });
+  function scopeScreenContains(screen, node) {
+    return screen.contains(node);
+  }
   document.addEventListener('mouseover', (event) => {
     const target = event.target.closest('.focusable');
     if (target && !target.matches('input')) target.focus({ preventScroll: true });
@@ -124,37 +189,22 @@ export function initializeNavigation({
     if (!event.target.closest('input, button, a, textarea')) event.preventDefault();
   });
 
-  /* Navigation state on scroll */
-  const sections = ['home', 'discover', 'providers-section'];
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-        if (!visible || !settingsOverlay.hidden) return;
-        const key = visible.target.id;
-        $$('.main-nav .nav-item').forEach((item) =>
-          item.classList.toggle('is-active', item.dataset.target === key),
-        );
-      },
-      { threshold: [0.25, 0.5, 0.75] },
-    );
-    sections.forEach((id) => {
-      const element = document.getElementById(id);
-      if (element) observer.observe(element);
-    });
-  }
+  $('#menu-screen').addEventListener('focusin', (event) =>
+    event.target.scrollIntoView({ block: 'nearest' }),
+  );
 
   /* Restore a predictable home state after returning from an app. */
   window.addEventListener('pageshow', () => {
     osk.hidden = true;
     settingsOverlay.hidden = true;
+    track.classList.remove('is-menu-open');
     setSettings(loadSettings() || settings);
     renderAppShelf();
     renderProviderShelf();
     tick();
     loadWeather();
     if (settings.tmdbKey && isMovieStale()) loadMovies();
+    requestAnimationFrame(() => firstPinned()?.focus({ preventScroll: true }));
   });
+  requestAnimationFrame(() => firstPinned()?.focus({ preventScroll: true }));
 }

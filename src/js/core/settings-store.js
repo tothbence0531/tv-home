@@ -41,6 +41,32 @@ export function safeImageUrl(value) {
   }
 }
 
+export function safeAppArtwork(value) {
+  const path = String(value || '').trim();
+  if (
+    path.length <= 550000 &&
+    /^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/i.test(path)
+  )
+    return path;
+  return /^src\/assets\/apps\/[A-Za-z0-9._/-]+\.(?:png|jpe?g|webp|avif)$/i.test(path) &&
+    !path.split('/').includes('..')
+    ? path
+    : '';
+}
+
+export function safeProviderArtwork(value) {
+  const artwork = String(value || '').trim();
+  if (
+    artwork.length <= 550000 &&
+    /^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/i.test(artwork)
+  )
+    return artwork;
+  return /^src\/assets\/providers\/[A-Za-z0-9._/-]+\.(?:png|jpe?g|webp|avif)$/i.test(artwork) &&
+    !artwork.split('/').includes('..')
+    ? artwork
+    : '';
+}
+
 function appSlug(value, index) {
   const slug = String(value || '')
     .toLowerCase()
@@ -80,6 +106,7 @@ export function cleanSettings(data) {
         .split('/')[0]
         .slice(0, 120),
       logo: safeImageUrl(app?.logo),
+      artwork: safeAppArtwork(app?.artwork),
       color: /^#[0-9a-f]{6}$/i.test(app?.color) ? app.color : '#727b92',
     };
   });
@@ -94,6 +121,11 @@ export function cleanSettings(data) {
   const providerSource = Array.isArray(data.enabledProviderIds)
     ? data.enabledProviderIds
     : CONFIG.enabledProviderIds;
+  const providerArtwork = {};
+  for (const provider of PROVIDERS) {
+    const artwork = safeProviderArtwork(data.providerArtwork?.[provider.id]);
+    if (artwork) providerArtwork[provider.id] = artwork;
+  }
 
   return {
     city: String(data.city || CONFIG.city).slice(0, 60),
@@ -108,6 +140,7 @@ export function cleanSettings(data) {
     enabledProviderIds: [
       ...new Set(providerSource.map(Number).filter((id) => knownProviders.has(id))),
     ],
+    providerArtwork,
     apps,
   };
 }

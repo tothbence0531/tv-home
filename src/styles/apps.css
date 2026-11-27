@@ -1,5 +1,6 @@
 /* App shelf: oversized cards, intentionally roomy like a TV launcher dock */
 .app-row {
+  justify-content: flex-start;
   align-items: stretch;
   overflow-y: hidden;
   padding: 8px 5px 16px;
@@ -7,9 +8,45 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
+#apps-section .section-heading {
+  display: none;
+}
+#apps.app-row {
+  gap: clamp(14px, 1.35vw, 24px);
+  padding: 7px;
+  margin: 0;
+}
+#apps .app-card {
+  flex: 0 0 clamp(110px, 13vw, 190px);
+  width: clamp(110px, 13vw, 190px);
+  min-height: 0;
+  aspect-ratio: 1.08;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  border-radius: 24px;
+}
+#apps .app-logo,
+#apps .add-card-plus {
+  width: 74%;
+  height: 74%;
+  border-radius: 19px;
+}
+#apps .app-logo img {
+  width: 75%;
+  height: 75%;
+}
+#apps .app-card-labels {
+  display: none;
+}
+#apps .app-card:hover,
+#apps .app-card:focus-visible {
+  transform: scale(1.06);
+}
 .app-card {
   position: relative;
   isolation: isolate;
+  transform-origin: center center;
   flex: 0 0 clamp(145px, 10.6vw, 174px);
   min-width: 0;
   min-height: 142px;
@@ -19,7 +56,7 @@
   gap: 14px;
   padding: 17px 17px 15px;
   border: 1px solid rgba(255, 255, 255, 0.095);
-  border-radius: 21px;
+  border-radius: 24px;
   color: white;
   text-align: left;
   background: linear-gradient(
@@ -36,7 +73,7 @@
     background 0.38s var(--ease),
     border-color 0.38s var(--ease),
     box-shadow 0.38s var(--ease);
-  animation: card-in 0.55s var(--ease-out) both;
+  animation: card-in 0.55s var(--ease-out) backwards;
   animation-delay: calc(var(--card-index, 0) * 50ms);
 }
 .app-card::before {
@@ -67,25 +104,66 @@
 .app-card:focus-visible {
   z-index: 3;
   outline: none;
-  transform: translateY(-8px) scale(1.045);
-  border-color: rgba(255, 255, 255, 0.73);
+  transform: scale(1.045);
   background: linear-gradient(
     145deg,
     color-mix(in srgb, var(--card-color, #737d94) 28%, rgba(255, 255, 255, 0.13)),
     rgba(255, 255, 255, 0.09)
   );
   box-shadow:
-    0 20px 46px rgba(0, 0, 0, 0.38),
-    0 0 0 1px rgba(255, 255, 255, 0.22),
-    0 0 32px color-mix(in srgb, var(--card-color, #737d94) 18%, transparent);
+    0 18px 42px rgba(0, 0, 0, 0.34),
+    inset 0 1px rgba(255, 255, 255, 0.2);
+}
+.app-card:focus-visible {
+  box-shadow: none;
+}
+.app-card.has-artwork {
+  background-image: var(--app-artwork);
+  background-position: center;
+  background-size: cover;
+}
+.app-card.has-artwork::before,
+.app-card.has-artwork::after {
+  display: block;
+  pointer-events: none;
+}
+.app-card.has-artwork::before {
+  opacity: 1;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), transparent 34%),
+    linear-gradient(0deg, rgba(5, 7, 12, 0.28), transparent 58%);
+}
+.app-card.has-artwork::after {
+  inset: 1px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: inherit;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.24),
+    rgba(255, 255, 255, 0.035) 28%,
+    transparent 55%
+  );
+  opacity: 0.68;
+}
+.app-card.has-artwork > .app-logo,
+.app-card.has-artwork > .app-card-labels {
+  display: none;
+}
+.app-card.has-artwork:hover,
+.app-card.has-artwork:focus-visible {
+  background-image: var(--app-artwork);
+  transform: scale(1.045);
+}
+#apps .app-card.has-artwork:hover,
+#apps .app-card.has-artwork:focus-visible {
+  transform: scale(1.06);
 }
 .app-card:hover::before,
 .app-card:focus-visible::before {
   opacity: 1;
-  transform: scale(1.15);
 }
 .app-card:active {
-  transform: translateY(-2px) scale(0.99);
+  transform: scale(0.99);
 }
 .app-logo {
   position: relative;

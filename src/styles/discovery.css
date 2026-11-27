@@ -2,6 +2,8 @@
 .shelf-section {
   margin-top: clamp(37px, 5vh, 58px);
   scroll-margin-top: 120px;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
   animation: shelf-in 0.7s var(--ease-out) both;
 }
 @keyframes shelf-in {
@@ -75,12 +77,12 @@ h2 {
 }
 .movie-card {
   position: relative;
-  flex: 0 0 clamp(145px, 13vw, 196px);
-  aspect-ratio: 2 / 2.85;
+  flex: 0 0 clamp(390px, 45vw, 720px);
+  aspect-ratio: 16 / 8.4;
   isolation: isolate;
   overflow: hidden;
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
+  border-radius: clamp(18px, 1.7vw, 28px);
   background: linear-gradient(145deg, #283044, #10131c);
   box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
   text-align: left;
@@ -120,14 +122,14 @@ h2 {
 }
 .movie-card-text {
   position: absolute;
-  left: 13px;
-  right: 13px;
-  bottom: 13px;
+  left: clamp(20px, 2.2vw, 34px);
+  right: 20px;
+  bottom: clamp(18px, 2vw, 30px);
 }
 .movie-card-title {
   overflow: hidden;
   color: white;
-  font-size: 12px;
+  font-size: clamp(19px, 2vw, 30px);
   line-height: 1.25;
   font-weight: 650;
   letter-spacing: -0.025em;
@@ -136,7 +138,7 @@ h2 {
 }
 .movie-card-meta {
   color: rgba(241, 243, 250, 0.65);
-  font-size: 9px;
+  font-size: clamp(12px, 1.1vw, 16px);
   font-weight: 550;
   letter-spacing: 0.02em;
 }

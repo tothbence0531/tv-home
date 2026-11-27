@@ -117,13 +117,11 @@ export function initializeMovies(openSettings) {
       shelf.append(
         createMovieCard({
           index,
-          imageUrl: tmdbImage(item.poster_path || item.backdrop_path, 'w342'),
+          imageUrl: tmdbImage(item.backdrop_path || item.poster_path, 'w780'),
           title: itemTitle(item),
           metadata: `${itemType(item)}${itemYear(item) ? ` · ${itemYear(item)}` : ''}`,
           onSelect: () => {
-            const movieIndex = movies.indexOf(item);
-            showFeatured(movieIndex < 0 ? index : movieIndex);
-            $('#hero').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            location.href = tmdbDetailsUrl(item);
           },
         }),
       );
@@ -177,9 +175,7 @@ export function initializeMovies(openSettings) {
         .map(cleanMovie)
         .filter(Boolean);
       activeMovieIndex = 0;
-      $('#movie-status').textContent = movies.length
-        ? `${movies.length} trending titles · refreshed now`
-        : 'No titles available';
+      $('#movie-status').textContent = movies.length ? '' : 'No titles available';
       $('#tmdb-status').textContent = movies.length
         ? `Connected · ${movies.length} titles loaded.`
         : 'Connected, but no titles were returned.';
@@ -212,7 +208,7 @@ export function initializeMovies(openSettings) {
         movieFreshAt = cache.savedAt;
         showFeatured(0);
         renderMovieShelf();
-        $('#movie-status').textContent = 'Recently loaded titles';
+        $('#movie-status').textContent = '';
       }
     } catch {}
   }

@@ -23,6 +23,8 @@ html {
   min-height: 100%;
   background: var(--bg);
   scroll-behavior: smooth;
+  scroll-snap-type: y proximity;
+  scroll-padding-top: 106px;
   scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
 }
 body {

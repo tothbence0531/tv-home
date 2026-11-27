@@ -3,6 +3,8 @@ import {
   currentPinnedApps,
   fixUrl,
   safeImageUrl,
+  safeAppArtwork,
+  safeProviderArtwork,
   saveSettings,
   settings,
   SHELF_CAPACITY,
@@ -10,6 +12,25 @@ import {
 import { PROVIDERS } from '../data/defaults.js';
 import { createAppLogo } from '../components/app-logo.js';
 import { createProviderLogo } from '../components/provider-card.js';
+
+async function compressAppArtwork(file) {
+  if (file.size > 20 * 1024 * 1024)
+    throw new Error('Choose an image smaller than 20 MB.');
+  if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type))
+    throw new Error('Choose a PNG, JPEG, or WebP image.');
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
+  const canvas = document.createElement('canvas');
+  canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+  canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+  canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  bitmap.close();
+  for (const quality of [0.82, 0.68, 0.52]) {
+    const artwork = canvas.toDataURL('image/webp', quality);
+    if (artwork.length <= 550000) return artwork;
+  }
+  throw new Error('That image is too large to save. Choose a smaller image.');
+}
 
 export function initializeSettingsManagers({ setStatus, renderAppShelf, renderProviderShelf }) {
   /* Pinned app manager */
@@ -193,6 +214,35 @@ export function initializeSettingsManagers({ setStatus, renderAppShelf, renderPr
         renderAppShelf();
         renderPinnedManager();
       });
+      const artworkInput = make('input', 'field focusable');
+      artworkInput.type = 'text';
+      artworkInput.placeholder = 'src/assets/apps/artwork.webp (optional)';
+      artworkInput.value = app.artwork || '';
+      artworkInput.setAttribute('aria-label', 'Bundled app artwork path');
+      artworkInput.addEventListener('change', () => {
+        app.artwork = safeAppArtwork(artworkInput.value);
+        artworkInput.value = app.artwork;
+        saveSettings();
+        renderAppShelf();
+      });
+      const artworkUpload = make('input', 'field focusable');
+      artworkUpload.type = 'file';
+      artworkUpload.accept = 'image/png,image/jpeg,image/webp';
+      artworkUpload.setAttribute('aria-label', `Upload artwork for ${app.name || 'app'}`);
+      artworkUpload.addEventListener('change', async () => {
+        const [file] = artworkUpload.files || [];
+        if (!file) return;
+        try {
+          app.artwork = await compressAppArtwork(file);
+          saveSettings();
+          renderAppShelf();
+          setStatus(`Artwork updated for ${app.name || 'app'}.`);
+        } catch (error) {
+          setStatus(error.message || 'Could not use that image.');
+        } finally {
+          artworkUpload.value = '';
+        }
+      });
       const noteInput = make('input', 'field focusable');
       noteInput.type = 'text';
       noteInput.maxLength = 80;
@@ -204,7 +254,7 @@ export function initializeSettingsManagers({ setStatus, renderAppShelf, renderPr
         saveSettings();
         renderAppShelf();
       });
-      fields.append(nameInput, urlInput, noteInput, domainInput, logoInput);
+      fields.append(nameInput, urlInput, noteInput, domainInput, logoInput, artworkInput, artworkUpload);
       row.append(head, fields);
       target.append(row);
     });
@@ -241,6 +291,7 @@ export function initializeSettingsManagers({ setStatus, renderAppShelf, renderPr
       iconDomain: '',
       logo: '',
       color: '#737d94',
+      artwork: '',
     });
     saveSettings();
     renderAppManager();
@@ -253,8 +304,8 @@ export function initializeSettingsManagers({ setStatus, renderAppShelf, renderPr
     const target = $('#provider-manager');
     target.textContent = '';
     for (const provider of PROVIDERS) {
-      const label = make('label', 'provider-setting-row flex items-center gap-[11px]');
-      label.append(createProviderLogo(provider));
+      const row = make('div', 'provider-setting-row flex items-center gap-[11px]');
+      row.append(createProviderLogo(provider));
       const names = make('span', 'provider-setting-copy flex min-w-0 flex-1 flex-col gap-[3px]');
       names.append(
         make('strong', '', provider.name),
@@ -271,8 +322,32 @@ export function initializeSettingsManagers({ setStatus, renderAppShelf, renderPr
         saveSettings();
         renderProviderShelf();
       });
-      label.append(names, checkbox);
-      target.append(label);
+      const artworkUpload = make('input', 'focusable');
+      artworkUpload.type = 'file';
+      artworkUpload.accept = 'image/png,image/jpeg,image/webp';
+      artworkUpload.setAttribute('aria-label', `Upload artwork for ${provider.name}`);
+      artworkUpload.addEventListener('change', async () => {
+        const [file] = artworkUpload.files || [];
+        if (!file) return;
+        try {
+          settings.providerArtwork ||= {};
+          settings.providerArtwork[provider.id] = safeProviderArtwork(await compressAppArtwork(file));
+          saveSettings();
+          renderProviderShelf();
+          setStatus(`Artwork updated for ${provider.name}.`);
+        } catch (error) {
+          setStatus(error.message || 'Could not use that image.');
+        } finally {
+          artworkUpload.value = '';
+        }
+      });
+      const clearArtwork = iconButton('×', `Remove artwork for ${provider.name}`, () => {
+        if (settings.providerArtwork) delete settings.providerArtwork[provider.id];
+        saveSettings();
+        renderProviderShelf();
+      });
+      row.append(names, artworkUpload, clearArtwork, checkbox);
+      target.append(row);
     }
   }
   function renderSettingsManagers() {

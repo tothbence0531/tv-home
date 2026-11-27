@@ -41,13 +41,19 @@ export function createProviderCard(provider, index) {
   card.rel = 'noopener noreferrer';
   card.style.setProperty('--provider-color', provider.color);
   card.style.setProperty('--card-index', index);
-  card.append(createProviderLogo(provider));
-
-  const label = make('span', 'provider-label');
-  label.append(
-    make('strong', 'provider-name', provider.name),
-    make('small', 'provider-hint', 'Browse on Cinejoy'),
-  );
-  card.append(label);
+  if (provider.artwork) {
+    card.classList.add('has-artwork');
+    card.setAttribute('aria-label', provider.name);
+    card.style.setProperty('--provider-artwork', `url("${provider.artwork}")`);
+  }
+  if (!provider.artwork) {
+    card.append(createProviderLogo(provider));
+    const label = make('span', 'provider-label');
+    label.append(
+      make('strong', 'provider-name', provider.name),
+      make('small', 'provider-hint', 'Browse on Cinejoy'),
+    );
+    card.append(label);
+  }
   return card;
 }

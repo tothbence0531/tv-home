@@ -1,39 +1,58 @@
-import { $, make } from '../core/dom.js';
+import { $ } from '../core/dom.js';
 import { currentPinnedApps, settings, SHELF_CAPACITY } from '../core/settings-store.js';
 import { PROVIDERS } from '../data/defaults.js';
 import { createAppCard, createEmptyAppCard } from '../components/app-card.js';
 import { createProviderCard } from '../components/provider-card.js';
 
 export function initializeShelves(openSettings) {
-  /* Clock and date */
+  /* Clock */
   function tick() {
     const now = new Date();
-    const hour = now.getHours();
     $('#clock').textContent = now.toLocaleTimeString('en-GB', {
       hour: '2-digit',
       minute: '2-digit',
     });
-    $('#date').textContent = now.toLocaleDateString('en-GB', {
-      weekday: 'short',
-      day: 'numeric',
-      month: 'long',
-    });
     document.title = `TV Home · ${now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}`;
-    $('.wordmark-caption').textContent =
-      hour < 5 ? 'late night' : hour < 12 ? 'home' : hour < 18 ? 'home' : 'tonight';
   }
   tick();
   setInterval(tick, 15000);
+  window.addEventListener('pageshow', tick);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') tick();
+  });
+  window.addEventListener('focus', tick);
 
   /* App shelf */
   function renderAppShelf() {
     const shelf = $('#apps');
     shelf.textContent = '';
     const pinned = currentPinnedApps();
+    const drawerPeek = $('.drawer-peek');
+    if (drawerPeek) {
+      drawerPeek.textContent = '';
+      settings.apps.filter((app) => app.url).slice(0, 6).forEach((app) => {
+        const card = document.createElement('span');
+        card.className = 'drawer-peek-card';
+        card.setAttribute('aria-hidden', 'true');
+        if (app.artwork) card.style.setProperty('--peek-artwork', `url("${app.artwork}")`);
+        card.style.setProperty('--card-color', app.color || '#737d94');
+        drawerPeek.append(card);
+      });
+    }
     pinned.forEach((app, index) => {
       shelf.append(createAppCard(app, index));
     });
-    const emptySlots = Math.max(2, SHELF_CAPACITY - pinned.length);
+    const menu = $('#menu-apps');
+    if (menu) {
+      menu.textContent = '';
+      settings.apps.filter((app) => app.url).forEach((app, index) => {
+        const card = createAppCard(app, index);
+        card.classList.add('menu-app-card');
+        menu.append(card);
+      });
+      appendDrawerProviders();
+    }
+    const emptySlots = Math.max(0, SHELF_CAPACITY - pinned.length);
     for (let i = 0; i < emptySlots; i++) {
       shelf.append(createEmptyAppCard(pinned.length + i, () => openSettings('home-settings')));
     }
@@ -43,19 +62,19 @@ export function initializeShelves(openSettings) {
   function renderProviderShelf() {
     const shelf = $('#providers');
     shelf.textContent = '';
+    appendDrawerProviders();
+  }
+  function appendDrawerProviders() {
+    const menu = $('#menu-apps');
+    if (!menu) return;
+    menu.querySelectorAll('.drawer-provider-card').forEach((card) => card.remove());
     const providers = PROVIDERS.filter((provider) =>
       settings.enabledProviderIds.includes(provider.id),
-    );
+    ).map((provider) => ({ ...provider, artwork: settings.providerArtwork?.[provider.id] || '' }));
     for (const [index, provider] of providers.entries()) {
-      shelf.append(createProviderCard(provider, index));
-    }
-    if (!providers.length) {
-      const empty = make(
-        'div',
-        'provider-empty',
-        'No providers selected. Choose the ones you use in Settings.',
-      );
-      shelf.append(empty);
+      const card = createProviderCard(provider, index);
+      card.classList.add('drawer-provider-card');
+      menu.append(card);
     }
   }
 
