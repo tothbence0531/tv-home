@@ -22,12 +22,11 @@ export function initializeSettings({
   }
   const managers = initializeSettingsManagers({ setStatus, renderAppShelf, renderProviderShelf });
   function renderSettings() {
-    $('#tmdb-key').value = settings.tmdbKey;
     $('#current-city').textContent = `Current location: ${settings.city}`;
     $('#status').textContent = '';
     $('#tmdb-status').textContent = settings.tmdbKey
-      ? 'API key saved locally. Save & load titles to check it.'
-      : 'No API key configured.';
+      ? 'TMDb key loaded from your local .env configuration.'
+      : 'No TMDb_API_KEY found. Configure .env and rebuild local config.';
     managers.renderSettingsManagers();
   }
   const data = initializeSettingsData({

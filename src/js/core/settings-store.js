@@ -99,9 +99,6 @@ export function cleanSettings(data) {
     city: String(data.city || CONFIG.city).slice(0, 60),
     latitude,
     longitude,
-    tmdbKey: String(data.tmdbKey || '')
-      .trim()
-      .slice(0, 180),
     tmdbRegion:
       String(data.tmdbRegion || 'HU')
         .toUpperCase()
@@ -124,6 +121,7 @@ export function loadSettings() {
 }
 
 export let settings = loadSettings() || cleanSettings(CONFIG);
+settings.tmdbKey = CONFIG.tmdbKey;
 
 if (
   !settings.apps.some((app) => {
@@ -142,11 +140,13 @@ if (
 }
 
 export function setSettings(next) {
-  settings = next;
+  settings = { ...next, tmdbKey: CONFIG.tmdbKey };
 }
 
 export function saveSettings() {
-  storage.set(STORAGE_KEY, JSON.stringify(settings));
+  const persistedSettings = { ...settings };
+  delete persistedSettings.tmdbKey;
+  storage.set(STORAGE_KEY, JSON.stringify(persistedSettings));
   globalThis.chrome?.storage?.local?.set({ apps: settings.apps });
 }
 

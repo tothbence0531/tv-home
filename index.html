@@ -131,7 +131,7 @@
             <span class="empty-spark">✦</span>
             <div>
               <strong>Your next favourite is out there.</strong
-              ><small>Add a TMDb API key in Settings to load trending movies and series.</small>
+              ><small>Set TMDB_API_KEY in .env and run npm run build:env to load trending titles.</small>
             </div>
             <button class="text-action focusable" type="button" data-open-settings="content">
               Set up <span>↗</span>
@@ -327,14 +327,6 @@
               </div>
             </div>
             <div class="setting-card form-card">
-              <label for="tmdb-key">TMDb API key (v3)</label>
-              <input
-                id="tmdb-key"
-                class="field focusable"
-                type="password"
-                autocomplete="off"
-                placeholder="Paste your TMDb API key"
-              />
               <div class="field-help">
                 Create a free personal API key in your
                 <a
@@ -342,16 +334,11 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   >TMDb account settings</a
-                >. The key is stored locally in this browser profile.
+                >. Add it as <code>TMDB_API_KEY</code> in your local <code>.env</code> file, then
+                run <code>npm run build:env</code> before reloading the extension. The key is not saved in browser
+                storage.
               </div>
-              <div class="form-actions flex flex-wrap gap-2 max-[720px]:gap-[6px]">
-                <button id="save-tmdb" class="btn-primary focusable" type="button">
-                  Save & load titles</button
-                ><button id="clear-tmdb" class="btn-secondary focusable" type="button">
-                  Remove key
-                </button>
-              </div>
-              <p id="tmdb-status" class="inline-status" role="status">No API key configured.</p>
+              <p id="tmdb-status" class="inline-status" role="status">Checking local API key…</p>
             </div>
             <div class="setting-card">
               <strong>About the artwork</strong>

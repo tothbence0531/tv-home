@@ -82,7 +82,6 @@ export function initializeNavigation({
       if (active === searchInput)
         return active.value.trim() ? performSearch() : openKeyboard(active);
       if (active.id === 'city') return findCity();
-      if (active.id === 'tmdb-key') return openKeyboard(active);
       return openKeyboard(active);
     }
     if (

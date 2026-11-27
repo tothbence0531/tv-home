@@ -10,20 +10,6 @@ export function initializeSettingsData({
   loadMovies,
   loadWeather,
 }) {
-  /* TMDb settings */
-  $('#save-tmdb').addEventListener('click', () => {
-    settings.tmdbKey = $('#tmdb-key').value.trim();
-    saveSettings();
-    loadMovies(true);
-  });
-  $('#clear-tmdb').addEventListener('click', () => {
-    settings.tmdbKey = '';
-    $('#tmdb-key').value = '';
-    saveSettings();
-    loadMovies();
-    $('#tmdb-status').textContent = 'API key removed.';
-  });
-
   /* Weather location */
   async function findCity() {
     const name = $('#city').value.trim();

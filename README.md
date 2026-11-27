@@ -12,7 +12,7 @@ A cinematic, remote-friendly browser home screen inspired by the Apple TV layout
 
 ## Development
 
-The extension uses plain JavaScript modules and Tailwind CSS utilities. The compiled utility stylesheet is committed, so loading the extension does not require Node.js. After changing utility classes, install the development dependency and rebuild the stylesheet:
+The extension uses plain JavaScript modules and Tailwind CSS utilities. The compiled utility stylesheet is committed. After changing utility classes, install the development dependency and rebuild the stylesheet:
 
 ```sh
 npm install
@@ -21,15 +21,17 @@ npm run build:css
 
 Use `npm run watch:css` while working on the UI. Keep the `src/styles/utilities.css` output in sync with `src/styles/tailwind.input.css`, HTML, and JavaScript before committing.
 
+For local environment values, copy `.env-example` to `.env` and replace the placeholder values. `.env` is ignored by Git. Build the local configuration with `npm run build:env` before loading or reloading the extension. This writes an ignored JavaScript config file consumed by the extension; the key is sent to TMDb at runtime and is not stored in browser storage. The built extension contains the key, so treat the local extension files as private and do not distribute them.
+
 ## Movie and series artwork
 
 The content shelf uses the TMDb API's trending endpoint and the TMDb image CDN. To enable it:
 
 1. Create a TMDb account and request a personal API key at <https://www.themoviedb.org/settings/api>.
-2. Open TV Home Settings → Movie discovery.
-3. Paste your **API Key (v3 auth)** and choose **Save & load titles**.
+2. Add `TMDB_API_KEY=your_v3_api_key` to `.env` (copy `.env-example` to get started).
+3. Run `npm run build:env`, then reload the extension. The key is read from the generated local configuration.
 
-The key is stored in this browser profile's local storage. Do not share your exported settings backup if it contains your API key. Movie and series details open on TMDb; this extension does not play media.
+Movie and series details open on TMDb; this extension does not play media. Settings backups do not include the API key.
 
 Attribution: This product uses the TMDb API but is not endorsed or certified by TMDb.
 
@@ -59,7 +61,7 @@ Cinejoy lists the provider names, but its provider detail pages did not expose n
 
 ## Settings and backups
 
-Settings save automatically. Export creates a `.tvhome` backup containing apps, pinned cards, provider selection, weather location and the TMDb key. Keep that file private if it contains your API key. Existing v1 backups can still be imported.
+Settings save automatically. Export creates a `.tvhome` backup containing apps, pinned cards, provider selection and weather location. Existing v1 backups can still be imported.
 
 ## Start in kiosk mode
 

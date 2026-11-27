@@ -1,4 +1,5 @@
 import { $, make } from '../core/dom.js';
+import { CONFIG } from '../data/defaults.js';
 import { getCachedValue, setCachedValue, settings } from '../core/settings-store.js';
 import { createMovieCard } from '../components/movie-card.js';
 
@@ -108,7 +109,7 @@ export function initializeMovies(openSettings) {
       setMovieEmptyState(
         settings.tmdbKey
           ? 'No titles were returned. Check your API key and try again.'
-          : 'Add a TMDb API key in Settings to load trending movies and series.',
+          : 'Set TMDB_API_KEY in .env and run npm run build:env to load trending movies and series.',
       );
       return;
     }
@@ -136,7 +137,7 @@ export function initializeMovies(openSettings) {
   async function loadMovies(force = false) {
     if (!settings.tmdbKey) {
       movies = [];
-      $('#movie-status').textContent = 'Waiting for your TMDb key';
+      $('#movie-status').textContent = 'TMDb key not configured';
       $('#hero-kicker').textContent = 'YOUR NEXT MOVIE NIGHT';
       $('#hero-type').textContent = 'DISCOVER';
       $('#hero-year').textContent = 'MOVIES & SERIES';
@@ -160,7 +161,7 @@ export function initializeMovies(openSettings) {
     $('#tmdb-status').textContent = 'Loading current titles…';
     try {
       const url = new URL('https://api.themoviedb.org/3/trending/all/week');
-      url.searchParams.set('api_key', settings.tmdbKey);
+      url.searchParams.set('api_key', CONFIG.tmdbKey);
       url.searchParams.set('language', 'en-US');
       const response = await fetch(url.href, { cache: force ? 'no-store' : 'default' });
       if (!response.ok) {

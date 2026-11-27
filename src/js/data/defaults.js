@@ -1,9 +1,14 @@
 // TV Home — built-in catalogue. Settings can override app names, URLs and logo URLs.
+let TMDB_API_KEY = '';
+try {
+  ({ TMDB_API_KEY } = await import('./local-config.js'));
+} catch {}
+
 export const CONFIG = {
   city: 'Szeged',
   latitude: 46.253,
   longitude: 20.1414,
-  tmdbKey: '',
+  tmdbKey: TMDB_API_KEY,
   tmdbRegion: 'HU',
   pinnedIds: ['youtube', 'twitch', 'onianime', 'cinejoy', 'spotify'],
   enabledProviderIds: [8, 9, 337, 350, 2, 15, 1899, 531, 387, 283, 43, 526, 34, 188, 192, 73, 300],
