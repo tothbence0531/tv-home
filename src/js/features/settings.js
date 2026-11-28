@@ -33,6 +33,7 @@ export function initializeSettings({
       : 'No TMDb_API_KEY found. Configure .env and rebuild local config.';
     managers.renderSettingsManagers();
     $('#show-trending').checked = settings.showTrending;
+    $('#return-key-label').textContent = settings.returnHomeKey || 'Escape';
     document.documentElement.style.setProperty(
       '--dashboard-wallpaper',
       settings.backgroundImage ? `url("${settings.backgroundImage}")` : 'none',
@@ -63,6 +64,8 @@ export function initializeSettings({
     $('.settings-window').scrollTop = 0;
   }
   function closeSettings() {
+    recordingReturnKey = false;
+    recordKeyButton.textContent = 'Record key';
     setSettings(cleanSettings(settings) || cleanSettings(CONFIG));
     saveSettings();
     settingsOverlay.hidden = true;
@@ -78,6 +81,41 @@ export function initializeSettings({
     saveSettings();
     loadMovies();
   });
+  const recordKeyButton = $('#record-return-key');
+  let recordingReturnKey = false;
+  recordKeyButton.addEventListener('click', () => {
+    recordingReturnKey = true;
+    $('#return-key-status').textContent = 'Press any key to use as the shortcut.';
+    recordKeyButton.textContent = 'Press a key…';
+    recordKeyButton.focus();
+  });
+  document.addEventListener(
+    'keydown',
+    (event) => {
+      if (!recordingReturnKey) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      if (
+        event.key === 'Shift' ||
+        event.key === 'Control' ||
+        event.key === 'Alt' ||
+        event.key === 'Meta'
+      )
+        return;
+      const key = event.code || event.key;
+      if (!/^[A-Za-z][A-Za-z0-9]{0,39}$/.test(key)) {
+        $('#return-key-status').textContent = 'That key cannot be used. Press another key.';
+        return;
+      }
+      recordingReturnKey = false;
+      settings.returnHomeKey = key;
+      saveSettings();
+      $('#return-key-label').textContent = key.replace(/^(Key|Digit|Numpad)/, '');
+      $('#return-key-status').textContent = 'Shortcut saved.';
+      recordKeyButton.textContent = 'Record key';
+    },
+    true,
+  );
   $('#choose-background').addEventListener('click', () => $('#background-file').click());
   $('#background-file').addEventListener('change', async (event) => {
     const file = event.target.files?.[0];

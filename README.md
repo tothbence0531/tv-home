@@ -61,7 +61,7 @@ Cinejoy lists the provider names, but its provider detail pages did not expose n
 - Escape / Back closes Settings or the on-screen keyboard.
 - `/` opens Settings.
 - `1` to `9` opens a pinned app.
-- The overview can be opened from any normal website with Alt+Shift+H, the Home key, a held Back/Esc key, or the top-left hot corner. Its dock is the same pinned shelf as the home screen, including the empty "Add an app" slot, which opens the dashboard.
+- The overview can be opened from any normal website with a single press of the configured shortcut key (Escape by default), the toolbar button, or the top-left hot corner. Change the shortcut in Settings → Your home screen → Return to TV shortcut by choosing Record key and pressing the key you want. Its dock is the same pinned shelf as the home screen, including the empty "Add an app" slot, which opens the dashboard.
 
 ## Settings and backups
 

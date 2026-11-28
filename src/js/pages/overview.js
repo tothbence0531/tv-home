@@ -9,6 +9,16 @@ const page = $('#page'),
   dock = $('#dock'),
   backHome = $('#back-home'),
   firstItem = () => dock.children[0];
+let returnHomeKey = 'Escape';
+
+chrome.storage.local.get('returnHomeKey').then(({ returnHomeKey: key }) => {
+  if (typeof key === 'string' && /^[A-Za-z][A-Za-z0-9]{0,39}$/.test(key)) returnHomeKey = key;
+});
+chrome.storage.onChanged.addListener((changes, area) => {
+  const key = changes.returnHomeKey?.newValue;
+  if (area === 'local' && typeof key === 'string' && /^[A-Za-z][A-Za-z0-9]{0,39}$/.test(key))
+    returnHomeKey = key;
+});
 
 backHome.addEventListener('click', () => send({ type: 'home' }));
 
@@ -77,7 +87,10 @@ addEventListener('keydown', (event) => {
     event.preventDefault();
     return document.activeElement.click();
   }
-  if (['Escape', 'Backspace', 'BrowserBack', 'GoBack', 'Home', 'BrowserHome'].includes(event.key)) {
+  if (
+    (event.code !== returnHomeKey && event.key !== returnHomeKey) &&
+    ['Escape', 'Backspace', 'BrowserBack', 'GoBack'].includes(event.key)
+  ) {
     event.preventDefault();
     send({ type: 'close' });
   }

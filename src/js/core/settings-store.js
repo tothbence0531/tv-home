@@ -130,6 +130,9 @@ export function cleanSettings(data) {
   }
 
   return {
+    returnHomeKey: /^[A-Za-z][A-Za-z0-9]{0,39}$/.test(data.returnHomeKey)
+      ? data.returnHomeKey
+      : 'Escape',
     city: String(data.city || CONFIG.city).slice(0, 60),
     latitude,
     longitude,
@@ -187,6 +190,7 @@ export function saveSettings() {
   globalThis.chrome?.storage?.local?.set({
     apps: settings.apps,
     pinnedIds: settings.pinnedIds,
+    returnHomeKey: settings.returnHomeKey,
   });
 }
 

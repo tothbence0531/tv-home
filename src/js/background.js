@@ -34,9 +34,6 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
 });
 chrome.tabs.onRemoved.addListener((id) => shots.delete(id));
 chrome.action.onClicked.addListener(openOverview);
-chrome.commands.onCommand.addListener((name, tab) => {
-  if (name === 'overview') openOverview(tab);
-});
 chrome.runtime.onInstalled.addListener(({ reason }) => {
   if (reason === 'install') chrome.tabs.create({ url: HOME });
 });

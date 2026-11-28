@@ -1,15 +1,12 @@
 // Runs on every website and opens the overview. Draws nothing until asked.
 (() => {
-  const HOLD_MS = 1000,
-    CORNER_MS = 600;
-  const HOLD_KEYS = ['Escape', 'Backspace', 'BrowserBack', 'GoBack'];
+  const CORNER_MS = 600;
   const send = (type) => {
     try {
       chrome.runtime.sendMessage({ type });
     } catch {}
   };
-  let timer = null,
-    held = null,
+  let returnHomeKey = 'Escape',
     corner = null,
     host = null,
     paused = [];
@@ -18,37 +15,27 @@
     const t = e.composedPath()[0];
     return t?.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t?.tagName);
   };
-  const cancel = () => {
-    clearTimeout(timer);
-    timer = held = null;
-  };
+  chrome.storage.local.get('returnHomeKey').then(({ returnHomeKey: key }) => {
+    if (typeof key === 'string' && /^[A-Za-z][A-Za-z0-9]{0,39}$/.test(key)) returnHomeKey = key;
+  });
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'local' && typeof changes.returnHomeKey?.newValue === 'string')
+      returnHomeKey = changes.returnHomeKey.newValue;
+  });
 
   addEventListener(
     'keydown',
     (e) => {
       if (!e.isTrusted) return;
-      if ((e.key === 'Home' || e.key === 'BrowserHome') && !editing(e)) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        return send('overview');
-      }
-      // Holding Backspace in a text box should just delete text
-      if (!HOLD_KEYS.includes(e.key) || held || e.repeat || (e.key === 'Backspace' && editing(e)))
-        return;
-      held = e.key;
-      timer = setTimeout(() => send('overview'), HOLD_MS);
-    },
-    true,
-  );
-  addEventListener(
-    'keyup',
-    (e) => {
-      if (e.key === held) cancel();
+      if (e.repeat || (e.code !== returnHomeKey && e.key !== returnHomeKey)) return;
+      if (e.key === 'Backspace' && editing(e)) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      send('overview');
     },
     true,
   );
   addEventListener('blur', () => {
-    cancel();
     clearTimeout(corner);
     corner = null;
   });
@@ -70,7 +57,6 @@
 
   function show() {
     if (host) return;
-    cancel();
     host = document.createElement('div');
     host.popover = 'manual'; // top layer, so it also sits above full-screen video
     host.style.cssText =

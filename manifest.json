@@ -9,14 +9,6 @@
   "action": {
     "default_title": "Open TV Home"
   },
-  "commands": {
-    "overview": {
-      "suggested_key": {
-        "default": "Alt+Shift+H"
-      },
-      "description": "Open the overview"
-    }
-  },
   "content_scripts": [
     {
       "matches": ["http://*/*", "https://*/*"],
