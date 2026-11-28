@@ -25,13 +25,21 @@ export function initializeNavigation({
   const secondScreen = $('#menu-screen');
   let lastHomeFocus = null;
   const firstPinned = () => $('#apps .focusable');
+  const firstMenuApp = () => $('#menu-apps .menu-app-card');
+  const focusFirstMenuApp = () =>
+    requestAnimationFrame(() => firstMenuApp()?.focus({ preventScroll: true }));
+  secondScreen.addEventListener('transitionend', (event) => {
+    if (
+      event.propertyName === 'transform' &&
+      track.classList.contains('is-menu-open') &&
+      !secondScreen.contains(document.activeElement)
+    ) {
+      firstMenuApp()?.focus({ preventScroll: true });
+    }
+  });
   function showMenu() {
     track.classList.add('is-menu-open');
-    requestAnimationFrame(() =>
-      ($('#menu-apps .focusable') || $('#open-settings'))?.focus({
-        preventScroll: true,
-      }),
-    );
+    focusFirstMenuApp();
   }
   function showRecommendations() {
     track.classList.remove('is-menu-open');
@@ -188,10 +196,6 @@ export function initializeNavigation({
   document.addEventListener('mousedown', (event) => {
     if (!event.target.closest('input, button, a, textarea')) event.preventDefault();
   });
-
-  $('#menu-screen').addEventListener('focusin', (event) =>
-    event.target.scrollIntoView({ block: 'nearest' }),
-  );
 
   /* Restore a predictable home state after returning from an app. */
   window.addEventListener('pageshow', () => {
