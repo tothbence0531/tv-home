@@ -11,38 +11,6 @@
 #apps-section .section-heading {
   display: none;
 }
-#apps.app-row {
-  gap: clamp(14px, 1.35vw, 24px);
-  padding: 7px;
-  margin: 0;
-}
-#apps .app-card {
-  flex: 0 0 clamp(110px, 13vw, 190px);
-  width: clamp(110px, 13vw, 190px);
-  min-height: 0;
-  aspect-ratio: 1.08;
-  align-items: center;
-  justify-content: center;
-  padding: 14px;
-  border-radius: 24px;
-}
-#apps .app-logo,
-#apps .add-card-plus {
-  width: 74%;
-  height: 74%;
-  border-radius: 19px;
-}
-#apps .app-logo img {
-  width: 75%;
-  height: 75%;
-}
-#apps .app-card-labels {
-  display: none;
-}
-#apps .app-card:hover,
-#apps .app-card:focus-visible {
-  transform: scale(1.06);
-}
 .app-card {
   position: relative;
   isolation: isolate;
@@ -153,10 +121,6 @@
 .app-card.has-artwork:focus-visible {
   background-image: var(--app-artwork);
   transform: scale(1.045);
-}
-#apps .app-card.has-artwork:hover,
-#apps .app-card.has-artwork:focus-visible {
-  transform: scale(1.06);
 }
 .app-card:hover::before,
 .app-card:focus-visible::before {

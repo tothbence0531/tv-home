@@ -1,41 +1,39 @@
 import { CONFIG } from '../data/defaults.js';
-import { createAppLogo } from '../components/app-logo.js';
+import { createAppCard, createEmptyAppCard } from '../components/app-card.js';
+import { appendPinnedApps } from '../components/pinned-bar.js';
+import { resolvePinnedApps, SHELF_CAPACITY } from '../core/pinned-apps.js';
 
 const $ = (selector) => document.querySelector(selector);
 const send = (message) => chrome.runtime.sendMessage(message);
 const page = $('#page'),
-  dock = $('#dock');
+  dock = $('#dock'),
+  backHome = $('#back-home'),
+  firstItem = () => dock.children[0];
 
-function add(name, app, onClick, index = 0) {
-  const button = document.createElement('button');
-  button.type = 'button';
-  button.className =
-    'overview-app focusable flex shrink-0 flex-col items-center justify-center gap-[9px]';
-  button.style.setProperty('--index', index);
-  button.append(createAppLogo(app || { name, color: '#7785aa' }));
-  const label = document.createElement('span');
-  label.className = 'overview-app-name';
-  label.textContent = name;
-  button.append(label);
-  button.addEventListener('click', onClick);
-  dock.append(button);
-  return button;
-}
+backHome.addEventListener('click', () => send({ type: 'home' }));
 
-const home = add('Home', { name: 'TV Home', color: '#7485ba' }, () => send({ type: 'home' }), 0);
-chrome.storage.local.get('apps').then(({ apps }) => {
-  (apps || CONFIG.apps)
-    .filter((app) => app.url)
-    .forEach((app, index) => {
-      let name = app.name;
-      try {
-        name ||= new URL(app.url).hostname;
-      } catch {
-        name ||= 'App';
-      }
-      add(name, app, () => send({ type: 'open', url: app.url }), index + 1);
-    });
+chrome.storage.local.get(['apps', 'pinnedIds']).then(({ apps, pinnedIds }) => {
+  const pinned = resolvePinnedApps(
+    apps?.length ? apps : CONFIG.apps,
+    pinnedIds?.length ? pinnedIds : CONFIG.pinnedIds,
+    SHELF_CAPACITY,
+  );
+  appendPinnedApps(dock, pinned, {
+    capacity: SHELF_CAPACITY,
+    createItem: createAppCard,
+    createPlaceholder: (index) => createEmptyAppCard(index, () => send({ type: 'home' })),
+  });
+  claimFocus();
 });
+
+// The cards link like the home shelf, but the overview must open them in the page behind it.
+dock.addEventListener('click', (event) => {
+  const url = event.target.closest('.app-card')?.getAttribute('href');
+  if (!url) return;
+  event.preventDefault();
+  send({ type: 'open', url });
+});
+
 send({ type: 'shot' }).then((shot) => {
   if (!shot) return;
   page.style.backgroundImage = `url("${shot}")`;
@@ -53,7 +51,7 @@ tick();
 setInterval(tick, 15000);
 
 addEventListener('keydown', (event) => {
-  const items = [...dock.children];
+  const items = [backHome, page, ...dock.children];
   const index = items.indexOf(document.activeElement);
   const focus = (item) => {
     item?.focus();
@@ -61,19 +59,19 @@ addEventListener('keydown', (event) => {
   };
   if (event.key === 'ArrowLeft') {
     event.preventDefault();
-    return focus(items[Math.max(0, index - 1)] || home);
+    return focus(items[Math.max(0, index - 1)] || firstItem());
   }
   if (event.key === 'ArrowRight') {
     event.preventDefault();
-    return focus(items[Math.min(items.length - 1, index + 1)] || home);
+    return focus(items[Math.min(items.length - 1, index + 1)] || firstItem());
   }
   if (event.key === 'ArrowUp') {
     event.preventDefault();
-    return page.focus();
+    return (document.activeElement === page ? backHome : page).focus();
   }
   if (event.key === 'ArrowDown') {
     event.preventDefault();
-    return focus(home);
+    return focus(firstItem());
   }
   if (event.key === 'Enter' || event.key === ' ') {
     event.preventDefault();
@@ -85,10 +83,10 @@ addEventListener('keydown', (event) => {
   }
 });
 document.addEventListener('mouseover', (event) =>
-  event.target.closest('.overview-app')?.focus({ preventScroll: true }),
+  event.target.closest('.app-card')?.focus({ preventScroll: true }),
 );
-const claimFocus = () => {
-  if (document.activeElement === document.body) home.focus();
-};
+function claimFocus() {
+  if (document.activeElement === document.body) firstItem()?.focus();
+}
 addEventListener('focus', claimFocus);
 setTimeout(claimFocus, 120);

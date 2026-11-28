@@ -56,12 +56,3 @@
   opacity: 1;
   transform: translate(-50%, 0);
 }
-.dock-caption {
-  width: min(76vw, 1450px);
-  margin-bottom: -12px;
-  color: rgba(235, 239, 248, 0.48);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  animation: fade 0.4s var(--ease) 0.1s both;
-}

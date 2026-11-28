@@ -7,25 +7,24 @@
     <link rel="stylesheet" href="src/styles/overview-base.css" />
     <link rel="stylesheet" href="src/styles/overview-stage.css" />
     <link rel="stylesheet" href="src/styles/overview-dock.css" />
+    <link rel="stylesheet" href="src/styles/apps.css" />
+    <link rel="stylesheet" href="src/styles/pinned-shelf.css" />
     <link rel="stylesheet" href="src/styles/utilities.css" />
   </head>
   <body
     class="flex min-h-screen flex-col items-center justify-between overflow-hidden text-[#f5f6fa] antialiased"
   >
     <div id="blur" aria-hidden="true"></div>
-    <header class="overview-top flex w-[min(76vw,1450px)] items-center justify-between">
-      <span class="overview-mark">tv<span> home</span></span
-      ><time id="clock"></time>
+    <header class="overview-top flex w-[min(76vw,1450px)] items-center">
+      <button id="back-home" class="focusable" type="button">Back to Home</button>
+      <time id="clock"></time>
     </header>
     <button id="page" type="button" aria-label="Resume the page behind this menu">
       <span>Resume</span>
     </button>
-    <div class="dock-caption">YOUR APPS</div>
-    <nav
-      id="dock"
-      class="flex items-center gap-[clamp(9px,1vw,15px)] overflow-x-auto"
-      aria-label="Apps"
-    ></nav>
+    <div class="pinned-panel overview-pinned-panel">
+      <nav id="dock" class="pinned-shelf" aria-label="Pinned apps"></nav>
+    </div>
     <script type="module" src="src/js/pages/overview.js"></script>
   </body>
 </html>

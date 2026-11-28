@@ -2,6 +2,7 @@ import { $ } from '../core/dom.js';
 import { currentPinnedApps, settings, SHELF_CAPACITY } from '../core/settings-store.js';
 import { PROVIDERS } from '../data/defaults.js';
 import { createAppCard, createEmptyAppCard } from '../components/app-card.js';
+import { appendPinnedApps } from '../components/pinned-bar.js';
 import { createProviderCard } from '../components/provider-card.js';
 
 export function initializeShelves(openSettings) {
@@ -30,31 +31,34 @@ export function initializeShelves(openSettings) {
     const drawerPeek = $('.drawer-peek');
     if (drawerPeek) {
       drawerPeek.textContent = '';
-      settings.apps.filter((app) => app.url).slice(0, 6).forEach((app) => {
-        const card = document.createElement('span');
-        card.className = 'drawer-peek-card';
-        card.setAttribute('aria-hidden', 'true');
-        if (app.artwork) card.style.setProperty('--peek-artwork', `url("${app.artwork}")`);
-        card.style.setProperty('--card-color', app.color || '#737d94');
-        drawerPeek.append(card);
-      });
+      settings.apps
+        .filter((app) => app.url)
+        .slice(0, 6)
+        .forEach((app) => {
+          const card = document.createElement('span');
+          card.className = 'drawer-peek-card';
+          card.setAttribute('aria-hidden', 'true');
+          if (app.artwork) card.style.setProperty('--peek-artwork', `url("${app.artwork}")`);
+          card.style.setProperty('--card-color', app.color || '#737d94');
+          drawerPeek.append(card);
+        });
     }
-    pinned.forEach((app, index) => {
-      shelf.append(createAppCard(app, index));
+    appendPinnedApps(shelf, pinned, {
+      capacity: SHELF_CAPACITY,
+      createItem: createAppCard,
+      createPlaceholder: (index) => createEmptyAppCard(index, () => openSettings('home-settings')),
     });
     const menu = $('#menu-apps');
     if (menu) {
       menu.textContent = '';
-      settings.apps.filter((app) => app.url).forEach((app, index) => {
-        const card = createAppCard(app, index);
-        card.classList.add('menu-app-card');
-        menu.append(card);
-      });
+      settings.apps
+        .filter((app) => app.url)
+        .forEach((app, index) => {
+          const card = createAppCard(app, index);
+          card.classList.add('menu-app-card');
+          menu.append(card);
+        });
       appendDrawerProviders();
-    }
-    const emptySlots = Math.max(0, SHELF_CAPACITY - pinned.length);
-    for (let i = 0; i < emptySlots; i++) {
-      shelf.append(createEmptyAppCard(pinned.length + i, () => openSettings('home-settings')));
     }
   }
 

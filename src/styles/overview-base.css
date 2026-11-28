@@ -1,7 +1,6 @@
 :root {
   color-scheme: dark;
   --text: #f5f6fa;
-  --muted: rgba(235, 239, 248, 0.58);
   --ease: cubic-bezier(0.2, 0.75, 0.22, 1);
 }
 * {
@@ -63,19 +62,25 @@ body::before {
   justify-content: space-between;
   animation: fade 0.35s var(--ease) both;
 }
-.overview-mark {
-  font-size: 19px;
-  line-height: 1;
-  font-weight: 720;
-  letter-spacing: -0.08em;
+#back-home {
+  padding: 12px 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text);
+  font-size: clamp(15px, 1.4vw, 20px);
+  font-weight: 600;
+  transition:
+    background 0.2s var(--ease),
+    box-shadow 0.2s var(--ease),
+    border-color 0.2s var(--ease);
 }
-.overview-mark span {
-  margin-left: 7px;
-  color: var(--muted);
-  font-size: 9px;
-  font-weight: 650;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+#back-home:hover,
+#back-home:focus-visible {
+  border-color: rgba(255, 255, 255, 0.82);
+  outline: none;
+  background: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.32);
 }
 #clock {
   color: rgba(255, 255, 255, 0.85);

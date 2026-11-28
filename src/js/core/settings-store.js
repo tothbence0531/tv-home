@@ -1,7 +1,8 @@
 import { CONFIG, PROVIDERS } from '../data/defaults.js';
+import { resolvePinnedApps, SHELF_CAPACITY } from './pinned-apps.js';
 
 export const STORAGE_KEY = 'tv-settings';
-export const SHELF_CAPACITY = 6;
+export { SHELF_CAPACITY };
 
 const storage = {
   get(key) {
@@ -43,10 +44,7 @@ export function safeImageUrl(value) {
 
 export function safeAppArtwork(value) {
   const path = String(value || '').trim();
-  if (
-    path.length <= 550000 &&
-    /^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/i.test(path)
-  )
+  if (path.length <= 550000 && /^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/i.test(path))
     return path;
   return /^src\/assets\/apps\/[A-Za-z0-9._/-]+\.(?:png|jpe?g|webp|avif)$/i.test(path) &&
     !path.split('/').includes('..')
@@ -56,10 +54,7 @@ export function safeAppArtwork(value) {
 
 export function safeProviderArtwork(value) {
   const artwork = String(value || '').trim();
-  if (
-    artwork.length <= 550000 &&
-    /^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/i.test(artwork)
-  )
+  if (artwork.length <= 550000 && /^data:image\/webp;base64,[A-Za-z0-9+/]+={0,2}$/i.test(artwork))
     return artwork;
   return /^src\/assets\/providers\/[A-Za-z0-9._/-]+\.(?:png|jpe?g|webp|avif)$/i.test(artwork) &&
     !artwork.split('/').includes('..')
@@ -189,7 +184,10 @@ export function saveSettings() {
   const persistedSettings = { ...settings };
   delete persistedSettings.tmdbKey;
   storage.set(STORAGE_KEY, JSON.stringify(persistedSettings));
-  globalThis.chrome?.storage?.local?.set({ apps: settings.apps });
+  globalThis.chrome?.storage?.local?.set({
+    apps: settings.apps,
+    pinnedIds: settings.pinnedIds,
+  });
 }
 
 saveSettings();
@@ -203,6 +201,5 @@ export function setCachedValue(key, value) {
 }
 
 export function currentPinnedApps() {
-  const byId = new Map(settings.apps.map((app) => [app.id, app]));
-  return settings.pinnedIds.map((id) => byId.get(id)).filter((app) => app?.url);
+  return resolvePinnedApps(settings.apps, settings.pinnedIds, SHELF_CAPACITY);
 }

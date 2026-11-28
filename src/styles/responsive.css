@@ -155,10 +155,6 @@
   .app-card {
     flex-basis: 146px;
   }
-  #apps-section { padding: 8px; border-radius: 24px; }
-  #apps.app-row { gap: 8px; padding: 5px; }
-  #apps .app-card { flex-basis: 82px; width: 82px; border-radius: 15px; padding: 8px; }
-  #apps .app-logo, #apps .add-card-plus { border-radius: 13px; }
   .app-card {
     min-height: 126px;
     border-radius: 17px;

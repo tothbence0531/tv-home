@@ -31,13 +31,18 @@
     {
       "resources": [
         "overview.html",
+        "src/js/components/app-card.js",
         "src/js/components/app-logo.js",
+        "src/js/components/pinned-bar.js",
         "src/js/core/dom.js",
+        "src/js/core/pinned-apps.js",
         "src/js/data/defaults.js",
         "src/js/pages/overview.js",
+        "src/styles/apps.css",
         "src/styles/overview-base.css",
         "src/styles/overview-dock.css",
         "src/styles/overview-stage.css",
+        "src/styles/pinned-shelf.css",
         "src/styles/utilities.css"
       ],
       "matches": ["http://*/*", "https://*/*"]

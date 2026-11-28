@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="src/styles/remote.css" />
     <link rel="stylesheet" href="src/styles/responsive.css" />
     <link rel="stylesheet" href="src/styles/dashboard.css" />
+    <link rel="stylesheet" href="src/styles/pinned-shelf.css" />
     <link rel="stylesheet" href="src/styles/boot.css" />
     <link rel="stylesheet" href="src/styles/utilities.css" />
   </head>
@@ -125,7 +126,7 @@
           </div>
         </section>
 
-        <section id="apps-section" class="shelf-section apps-section">
+        <section id="apps-section" class="shelf-section apps-section pinned-panel">
           <div class="section-heading flex justify-between gap-5">
             <div>
               <p class="section-kicker">ONE CLICK AWAY</p>
@@ -141,7 +142,7 @@
           </div>
           <div
             id="apps"
-            class="app-row flex gap-[clamp(10px,1.1vw,17px)] overflow-x-auto"
+            class="pinned-shelf app-row overflow-x-auto"
             aria-label="Pinned applications"
           ></div>
         </section>
