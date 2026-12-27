@@ -21,6 +21,59 @@
   transform: scaleY(0.01);
 }
 
+.privacy-consent {
+  overflow-y: auto;
+  background: rgba(5, 6, 9, 0.94);
+  backdrop-filter: blur(18px);
+}
+
+.privacy-consent-card {
+  display: grid;
+  gap: 18px;
+  color: #f5f6fa;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 24px;
+  background: rgba(24, 27, 35, 0.96);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.privacy-consent-card h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.privacy-consent-card p {
+  margin: 0;
+  color: rgba(245, 246, 250, 0.78);
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.privacy-consent-card .eyebrow {
+  color: #a9b9ff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.privacy-consent-card button {
+  justify-self: start;
+  min-height: 56px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 14px;
+  color: #10131d;
+  background: #d8e0ff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.privacy-consent-card button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
 body.is-booting .boot-screen {
   opacity: 1;
   pointer-events: auto;

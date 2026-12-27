@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "TV Home",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "description": "A cinematic, remote-friendly TV home screen with live movie discovery, app shelves and streaming provider shortcuts.",
   "background": {
     "service_worker": "src/js/background.js"

@@ -428,6 +428,33 @@
       </div>
     </section>
 
+    <section
+      id="privacy-consent"
+      class="privacy-consent fixed inset-0 z-[100] grid place-items-center p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="privacy-consent-title"
+      hidden
+    >
+      <div class="privacy-consent-card glass-panel w-full max-w-[760px] p-8">
+        <p class="eyebrow">PRIVACY</p>
+        <h2 id="privacy-consent-title">How TV Home uses data</h2>
+        <p>
+          To provide its dashboard features, TV Home sends your selected weather city and
+          coordinates to Open-Meteo, and sends app and provider website domains to Google to load
+          their icons. A search query goes to Google Search only when you choose Search.
+        </p>
+        <p>
+          Your settings stay in this browser. When you open the overview over a website, its visible
+          tab is captured for a background preview and kept in extension memory on this device; it
+          is not sent to a server. TV Home does not keep a browsing history or use analytics or ads.
+        </p>
+        <button id="privacy-consent-continue" class="btn-primary focusable" type="button">
+          Continue to TV Home
+        </button>
+      </div>
+    </section>
+
     <div id="osk" class="osk glass-panel fixed z-[60]" hidden aria-label="On-screen keyboard"></div>
     <script type="module" src="src/js/main.js"></script>
   </body>

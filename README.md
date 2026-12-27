@@ -24,6 +24,8 @@ Every push to `main` is treated as a release. Increase `manifest.json`'s version
 
 The workflow needs these repository Actions secrets: `CWS_PUBLISHER_ID`, `CWS_EXTENSION_ID`, `CWS_CLIENT_ID`, `CWS_CLIENT_SECRET`, and `CWS_REFRESH_TOKEN`. The TMDb key is not used by the workflow or included in its package.
 
+The Chrome Web Store privacy policy is in [PRIVACY.md](PRIVACY.md). Add its public GitHub URL to the Store listing's Privacy tab after the repository is publicly accessible, for example `https://github.com/OWNER/REPOSITORY/blob/main/PRIVACY.md`. TV Home also shows a first-run privacy notice and waits for the user's confirmation before loading external weather and icon services.
+
 ## First-time Chrome Web Store setup
 
 1. Create a GitHub account if needed, then create an empty repository for TV Home. Do not initialize it with another README if you plan to push this existing repository history.
