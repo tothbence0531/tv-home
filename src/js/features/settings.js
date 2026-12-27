@@ -9,6 +9,7 @@ import {
 } from '../core/settings-store.js';
 import { initializeSettingsManagers } from './settings-managers.js';
 import { initializeSettingsData } from './settings-data.js';
+import { initializeAppUpdates } from './app-updates.js';
 
 export function initializeSettings({
   renderAppShelf,
@@ -16,6 +17,7 @@ export function initializeSettings({
   loadMovies,
   loadWeather,
 }) {
+  initializeAppUpdates();
   const osk = $('#osk');
   document.documentElement.style.setProperty(
     '--dashboard-wallpaper',

@@ -1,0 +1,77 @@
+name: Publish Chrome Web Store release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Require a higher extension version
+        shell: bash
+        run: |
+          current="$(node -p "require('./manifest.json').version")"
+          before="${{ github.event.before }}"
+          if [[ "$before" =~ ^0+$ ]] || ! git cat-file -e "$before:manifest.json" 2>/dev/null; then
+            echo "Initial repository version is $current; the first store upload is a manual setup step."
+            exit 0
+          fi
+          previous="$(git show "$before:manifest.json" | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>process.stdout.write(JSON.parse(s).version))")"
+          node - "$previous" "$current" <<'NODE'
+          const [previous, current] = process.argv.slice(2);
+          const parse = (version) => {
+            if (!/^\d+(\.\d+){0,3}$/.test(version)) throw new Error(`Invalid extension version: ${version}`);
+            return version.split('.').map(Number);
+          };
+          const a = parse(previous);
+          const b = parse(current);
+          const length = Math.max(a.length, b.length);
+          let comparison = 0;
+          for (let index = 0; index < length && comparison === 0; index += 1) {
+            comparison = (b[index] || 0) - (a[index] || 0);
+          }
+          if (comparison <= 0) throw new Error(`manifest.json version must increase (${previous} -> ${current}).`);
+          console.log(`Version increased: ${previous} -> ${current}`);
+          NODE
+
+      - name: Build clean extension package
+        run: zip -r tv-home.zip manifest.json index.html overview.html src -x 'src/js/data/local-config.js'
+
+      - name: Publish update to Chrome Web Store
+        env:
+          CWS_PUBLISHER_ID: ${{ secrets.CWS_PUBLISHER_ID }}
+          CWS_EXTENSION_ID: ${{ secrets.CWS_EXTENSION_ID }}
+          CWS_CLIENT_ID: ${{ secrets.CWS_CLIENT_ID }}
+          CWS_CLIENT_SECRET: ${{ secrets.CWS_CLIENT_SECRET }}
+          CWS_REFRESH_TOKEN: ${{ secrets.CWS_REFRESH_TOKEN }}
+        shell: bash
+        run: |
+          if [[ -z "$CWS_PUBLISHER_ID" || -z "$CWS_EXTENSION_ID" || -z "$CWS_CLIENT_ID" || -z "$CWS_CLIENT_SECRET" || -z "$CWS_REFRESH_TOKEN" ]]; then
+            echo "Chrome Web Store credentials are not configured yet; skipping the first-time setup run."
+            exit 0
+          fi
+          token_response="$(curl --fail-with-body --silent --show-error \
+            --data-urlencode "client_id=$CWS_CLIENT_ID" \
+            --data-urlencode "client_secret=$CWS_CLIENT_SECRET" \
+            --data-urlencode "refresh_token=$CWS_REFRESH_TOKEN" \
+            --data-urlencode "grant_type=refresh_token" \
+            https://oauth2.googleapis.com/token)"
+          access_token="$(jq -er '.access_token' <<< "$token_response")"
+          api="https://chromewebstore.googleapis.com"
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer $access_token" \
+            -X POST -T tv-home.zip \
+            "$api/upload/v2/publishers/$CWS_PUBLISHER_ID/items/$CWS_EXTENSION_ID:upload"
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer $access_token" \
+            -X POST \
+            "$api/v2/publishers/$CWS_PUBLISHER_ID/items/$CWS_EXTENSION_ID:publish"

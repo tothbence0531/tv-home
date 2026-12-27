@@ -211,6 +211,7 @@
             <button class="settings-tab focusable" type="button" data-tab="content-settings"><span class="settings-tab-icon" aria-hidden="true">✦</span>Movie discovery<span class="settings-chevron" aria-hidden="true">›</span></button>
             <p class="settings-group-label">PREFERENCES</p>
             <button class="settings-tab focusable" type="button" data-tab="other-settings"><span class="settings-tab-icon" aria-hidden="true">◷</span>Weather & backup<span class="settings-chevron" aria-hidden="true">›</span></button>
+            <button class="settings-tab focusable" type="button" data-tab="update-settings"><span class="settings-tab-icon" aria-hidden="true">↻</span>App updates<span class="settings-chevron" aria-hidden="true">›</span></button>
           </nav>
 
         <div class="settings-content min-h-0 overflow-y-auto">
@@ -406,6 +407,21 @@
                 ><input type="file" id="file" accept=".tvhome,.json" hidden />
               </div>
               <p id="status" class="inline-status" role="status"></p>
+            </div>
+          </section>
+
+          <section id="update-settings" class="settings-page" hidden>
+            <div class="settings-intro flex items-center gap-[15px] max-[720px]:items-start">
+              <span class="settings-icon">↻</span>
+              <div>
+                <h3>App updates</h3>
+                <p>Your browser checks for TV Home updates and applies them when the extension can safely restart.</p>
+              </div>
+            </div>
+            <div class="setting-card form-card">
+              <strong>Installed version</strong>
+              <p id="installed-version" class="setting-description" aria-live="polite">Checking version…</p>
+              <p id="update-status" class="inline-status" role="status" aria-live="polite">Checking update status…</p>
             </div>
           </section>
         </div></div>
