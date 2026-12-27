@@ -50,12 +50,20 @@ export function initializeSettings({
   const settingsOverlay = $('#settings');
   /* Settings shell and tabs */
   function switchSettingsTab(id) {
-    $$('.settings-tab').forEach((tab) => tab.classList.toggle('is-active', tab.dataset.tab === id));
+    $$('.settings-tab').forEach((tab) => {
+      const selected = tab.dataset.tab === id;
+      tab.classList.toggle('is-active', selected);
+      if (selected) tab.setAttribute('aria-current', 'page');
+      else tab.removeAttribute('aria-current');
+    });
     $$('.settings-page').forEach((page) => {
       page.hidden = page.id !== id;
     });
     const first = $(`#${id} .focusable`);
-    if (first) first.focus({ preventScroll: true });
+    if (first) {
+      first.focus({ preventScroll: true });
+      first.scrollIntoView({ block: 'nearest' });
+    }
   }
   function openSettings(tab = 'home-settings') {
     renderSettings();

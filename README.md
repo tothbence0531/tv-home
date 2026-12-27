@@ -56,6 +56,7 @@ Cinejoy lists the provider names, but its provider detail pages did not expose n
 ## Remote controls
 
 - Arrow keys move focus to the nearest item.
+- In Settings, the left rail groups Home screen, Apps, Providers, Movie discovery, and Weather & backup. Choose a section with Enter, then use the arrows to move through its controls.
 - Down from the pinned shelf opens the full-screen app and provider drawer; Up from its first row returns to the recommendations screen. Up from recommendations moves to Settings.
 - Enter activates the focused card or button.
 - Escape / Back closes Settings or the on-screen keyboard.

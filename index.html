@@ -16,6 +16,7 @@
     <link rel="stylesheet" href="src/styles/settings-forms.css" />
     <link rel="stylesheet" href="src/styles/remote.css" />
     <link rel="stylesheet" href="src/styles/responsive.css" />
+    <link rel="stylesheet" href="src/styles/settings-redesign.css" />
     <link rel="stylesheet" href="src/styles/dashboard.css" />
     <link rel="stylesheet" href="src/styles/pinned-shelf.css" />
     <link rel="stylesheet" href="src/styles/boot.css" />
@@ -188,7 +189,7 @@
       <div class="settings-window glass-panel flex flex-col overflow-hidden">
         <header class="settings-header">
           <div>
-            <p class="section-kicker">MAKE IT YOURS</p>
+            <p class="section-kicker">TV HOME</p>
             <h2 id="settings-title">Settings</h2>
           </div>
           <button
@@ -200,26 +201,19 @@
             ✕
           </button>
         </header>
-        <nav
-          class="settings-tabs flex shrink-0 gap-2 overflow-x-auto"
-          aria-label="Settings sections"
-        >
-          <button class="settings-tab is-active focusable" type="button" data-tab="home-settings">
-            Home screen
-          </button>
-          <button class="settings-tab focusable" type="button" data-tab="app-settings">Apps</button>
-          <button class="settings-tab focusable" type="button" data-tab="provider-settings">
-            Providers
-          </button>
-          <button class="settings-tab focusable" type="button" data-tab="content-settings">
-            Movie discovery
-          </button>
-          <button class="settings-tab focusable" type="button" data-tab="other-settings">
-            Weather & backup
-          </button>
-        </nav>
+        <div class="settings-layout min-h-0 flex-1">
+          <nav class="settings-tabs" aria-label="Settings sections">
+            <p class="settings-group-label">PERSONALIZE</p>
+            <button class="settings-tab is-active focusable" type="button" data-tab="home-settings" aria-current="page"><span class="settings-tab-icon" aria-hidden="true">▦</span>Home screen<span class="settings-chevron" aria-hidden="true">›</span></button>
+            <button class="settings-tab focusable" type="button" data-tab="app-settings"><span class="settings-tab-icon" aria-hidden="true">▣</span>Apps<span class="settings-chevron" aria-hidden="true">›</span></button>
+            <button class="settings-tab focusable" type="button" data-tab="provider-settings"><span class="settings-tab-icon" aria-hidden="true">◉</span>Providers<span class="settings-chevron" aria-hidden="true">›</span></button>
+            <p class="settings-group-label">DISCOVER</p>
+            <button class="settings-tab focusable" type="button" data-tab="content-settings"><span class="settings-tab-icon" aria-hidden="true">✦</span>Movie discovery<span class="settings-chevron" aria-hidden="true">›</span></button>
+            <p class="settings-group-label">PREFERENCES</p>
+            <button class="settings-tab focusable" type="button" data-tab="other-settings"><span class="settings-tab-icon" aria-hidden="true">◷</span>Weather & backup<span class="settings-chevron" aria-hidden="true">›</span></button>
+          </nav>
 
-        <div class="settings-content min-h-0 flex-1 overflow-y-auto">
+        <div class="settings-content min-h-0 overflow-y-auto">
           <section id="home-settings" class="settings-page">
             <div class="settings-intro flex items-center gap-[15px] max-[720px]:items-start">
               <span class="settings-icon">▦</span>
@@ -414,7 +408,7 @@
               <p id="status" class="inline-status" role="status"></p>
             </div>
           </section>
-        </div>
+        </div></div>
       </div>
     </section>
 
